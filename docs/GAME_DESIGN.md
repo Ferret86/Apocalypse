@@ -1,18 +1,29 @@
 # Apocalypse – Game Design Document
 
 > Arbeitstitel: **Apocalypse**
-> Status: Entwurf v0.1 · Stand: 05.12.2026
+> Status: Entwurf v0.2 · Stand: 05.12.2026
 > Engine: Godot 4 · Plattform: PC (Windows, Steam), Steam Deck als Zielgerät
+> Spielsprache: **Englisch** (weitere Sprachen später, siehe Abschnitt 12)
 >
 > Punkte mit **[OFFEN]** sind noch nicht entschieden. Punkte mit **[VORSCHLAG]** sind Annahmen, die bestätigt oder geändert werden müssen.
+
+### Änderungen gegenüber v0.1
+
+- Der Spieler steuert **die Zombies**. Sein Ziel ist es, die Menschheit auszurotten.
+- Das Spiel beginnt damit, dass der Spieler **Patient Zero** auswählt.
+- Schauplatz ist jetzt eine **amerikanische Großstadt** mit Umland.
+- Gebäude sind **nicht begehbar**.
+- Spielsprache Englisch, die Lokalisierung ist von Anfang an vorbereitet.
 
 ---
 
 ## 1. Vision
 
-Eine Zombie-Apokalypse-Simulation aus isometrischer Vogelperspektive über einer riesigen, handgestalteten Region: eine dicht bebaute Stadt, Vororte, Dörfer, Bauernhöfe, Wälder und Landstraßen.
+Eine Zombie-Apokalypse-Strategiesimulation aus isometrischer Vogelperspektive. **Der Spieler ist die Seuche.** Er wählt in einer lebendigen amerikanischen Großstadt ein erstes Opfer, sieht zu, wie sich die Infektion ausbreitet, und lenkt die wachsenden Horden. Ziel ist, die Menschheit in der ganzen Region auszulöschen.
 
-Der Spieler sieht eine lebendige Welt kippen. Erst herrscht Alltag, dann setzen Ausbruch, Panik, Zusammenbruch und Überleben ein. Jede Straße, jeder Hinterhof und jedes Gehöft sieht aus, als hätte es jemand von Hand gebaut.
+Die Menschen wehren sich mit Polizei, Quarantäne, Nationalgarde und Militär. Diese Gegenwehr läuft als Simulation und steigert sich, je größer die Bedrohung wird.
+
+Die Welt ist riesig und sieht aus wie von Hand gebaut: eine Downtown mit Wolkenkratzern, Backsteinviertel mit Feuerleitern, ein Hafen, endlose Vororte, Highways, Kleinstädte, Farmen und Wälder.
 
 **Leitsatz:** *Die Grafik eines Cycles-Renders, die Leistung eines 2D-Spiels.*
 
@@ -20,8 +31,8 @@ Der Spieler sieht eine lebendige Welt kippen. Erst herrscht Alltag, dann setzen 
 
 | Referenz | Was wir übernehmen |
 |---|---|
-| Blender-Gasse (Reel „Claude + Blender“) | Materialqualität, nasse Oberflächen, warmes Laternenlicht gegen kaltes Fensterlicht, Nebel, Regen, Filmkorn |
-| Isometrischer Städtebau-Screenshot | Perspektive, Detaildichte, Lesbarkeit aus großer Höhe, europäische Stadtstruktur |
+| Blender-Gasse (Reel „Claude + Blender“) | Materialqualität, nasse Oberflächen, warmes Laternenlicht gegen kaltes Fensterlicht, Nebel, Regen, Filmkorn. Die Backsteingasse mit Feuerleiter passt genau zur amerikanischen Stadt. |
+| Isometrischer Städtebau-Screenshot | Perspektive, Detaildichte, Lesbarkeit aus großer Höhe, klare Hinweise im Spiel |
 
 Nachgebaut wird keine der Referenzen. Wir übernehmen nur das **Qualitätsniveau** und die Perspektive.
 
@@ -29,65 +40,136 @@ Nachgebaut wird keine der Referenzen. Wir übernehmen nur das **Qualitätsniveau
 
 ## 2. Design-Säulen
 
-1. **Atmosphäre zuerst:** Licht, Wetter und Tageszeit erzählen die Geschichte. Eine verregnete Nacht mit einer einzigen flackernden Laterne muss für sich allein bedrohlich wirken.
-2. **Eine Welt, die von Hand gebaut wirkt:** Keine Fläche sieht generiert aus. Jedes Viertel hat einen Charakter, jeder Hof eine Geschichte (Umweltdetails, Spuren der Bewohner).
-3. **Eine Simulation, die von unten wächst:** Die Seuche breitet sich durch Systeme aus, nicht durch ein Skript. Lärm, Geruch, Menschenmengen und Verkehr bestimmen, wie schnell eine Gegend fällt.
-4. **Sparsam mit Ressourcen:** Das Spiel läuft flüssig auf Mittelklasse-Hardware und auf dem Steam Deck. Jede Grafik-Entscheidung wird gegen das Leistungsbudget geprüft.
+1. **Die Seuche als Spieler:** Spannend ist die Wahl des richtigen Moments und Ortes, nicht ständiges Anklicken. Eine gute Entscheidung zur richtigen Zeit (Patient Zero im Busbahnhof zur Rushhour, Angriff aufs Umspannwerk bei Nacht) entscheidet das Spiel.
+2. **Atmosphäre zuerst:** Licht, Wetter und Tageszeit erzählen die Geschichte. Wenn der Spieler das Stromnetz kappt und ein Viertel nach dem anderen dunkel wird, ist das der Höhepunkt des Spiels („der Lampen-Moment“).
+3. **Eine Welt, die von Hand gebaut wirkt:** Keine Fläche sieht generiert aus. Jedes Viertel hat einen Charakter, die Umgebung erzählt Geschichten.
+4. **Eine Simulation, die von unten wächst:** Menschen reagieren glaubwürdig: Panik, Flucht, Barrikaden, Staus, Evakuierungen. Was ein Viertel zu Fall bringt, ergibt sich aus Systemen, nicht aus einem Skript.
+5. **Sparsam mit Ressourcen:** Das Spiel läuft flüssig auf Mittelklasse-Hardware und auf dem Steam Deck.
 
 ---
 
-## 3. Spielprinzip **[OFFEN – Vorschlag]**
+## 3. Spielprinzip
 
-### 3.1 Kern-Fantasie [VORSCHLAG]
+### 3.1 Kern
 
-Der Spieler führt eine kleine Gruppe Überlebender durch den Zusammenbruch der Region. Gesteuert wird indirekt wie in einer Kolonie-Simulation: Der Spieler gibt Aufträge und Prioritäten vor, die Überlebenden handeln dann selbstständig.
+Der Spieler ist die Infektion. Er gewinnt, wenn **kein nicht-infizierter Mensch** mehr in der Region lebt. Er verliert, wenn die Menschen die Seuche eindämmen, ausrotten oder ein Heilmittel finden (siehe Abschnitt 3.7).
 
-### 3.2 Spielschleife
+### 3.2 Spielablauf
 
 ```
-Erkunden ──► Plündern ──► Befestigen ──► Überleben der Nacht
-    ▲                                          │
-    └──────── Ausbreiten / Umziehen ◄──────────┘
+Patient Zero wählen ─► Stille Ausbreitung ─► Ausbruch ─► Eskalation ─► Endkampf
+        │                    (unentdeckt)       (entdeckt)   (Militär)    (letzte Bastionen)
+        └── Infektionspunkte sammeln ─► Mutationen ─► neue Zombie-Typen ─► Horden lenken ──┘
 ```
 
-- **Tag:** Erkundungstrupps losschicken, Ressourcen sammeln (Nahrung, Wasser, Treibstoff, Medizin, Baumaterial), Überlebende finden.
-- **Abend:** Zugänge verbarrikadieren, Wachen einteilen, Licht und Lärm kontrollieren.
-- **Nacht:** Zombies sind aktiver. Licht lockt sie an, Dunkelheit schützt, macht aber blind.
-- **Langfristig:** Die Stadt wird zur Falle. Lohnt sich ein Umzug aufs Land? Dort ist es ruhiger, aber es gibt weniger Ressourcen.
+### 3.3 Patient Zero (Spielstart)
 
-### 3.3 Phasen der Apokalypse
+- Das Spiel beginnt am **Tag 0** in einer völlig normalen Stadt: Verkehr, Pendler, Schulbusse, Baseballspiel im Stadion.
+- Der Spieler kann die Karte frei erkunden. Die Zeit läuft dabei langsam oder ist pausiert.
+- Danach wählt er **einen einzelnen Menschen** als ersten Infizierten. Jeder Mensch ist anklickbar und hat ein kleines Profil:
+  - Name, Beruf, Tagesablauf (z. B. „Busfahrer, Linie 12, Schicht 6–14 Uhr“)
+  - Gesundheit und Fitness: Wie schnell erkrankt die Person, wie lange bleibt sie unentdeckt?
+- **Strategische Faktoren:**
+  - Bevölkerungsdichte
+  - Verkehrsknoten: Busbahnhof, U-Bahn, Flughafen, Highway-Auffahrt
+  - Abstand zu Polizei, Krankenhaus und Militär
+  - Tageszeit und Wetter
+- Der Tagesablauf trägt die Infektion weiter. Ein infizierter Busfahrer steckt entlang seiner Linie Menschen an, eine Krankenschwester infiziert das Krankenhaus.
+- [OFFEN] Gibt es einen Startbonus pro Opfertyp (z. B. „Sportler: schnellerer erster Zombie“)?
 
-| Phase | Dauer (Spielzeit) | Welt |
+### 3.4 Steuerung
+
+Die Steuerung ist eine Mischung aus **direkten Befehlen an Horden** und **übergeordneten Entscheidungen**:
+
+**A) Horden lenken (direkt)**
+- Zombies in der Nähe schließen sich automatisch zu **Horden** zusammen. Der Spieler wählt sie per Auswahlrahmen oder Klick aus.
+- **Befehle:**
+  - *Move*: zu einem Ziel ziehen
+  - *Attack*: ein Gebäude oder eine Stellung angreifen
+  - *Lurk*: still in Gassen und Kellern lauern, sodass die Horde unsichtbar für Menschen bleibt
+  - *Swarm*: ausschwärmen, um mehr Fläche abzudecken
+  - *Follow Noise*: Lärmquellen nachjagen
+- Zombies ohne Befehl handeln **selbstständig**. Sie folgen Lärm, Licht und Geruch.
+
+**B) Evolution (übergeordnet)**
+- Jede Infektion bringt **Biomass**-Punkte. Damit kauft der Spieler Mutationen in vier Zweigen:
+  - **Infection:** längere unentdeckte Inkubation, Ansteckung über Wasser, Tiere als Überträger
+  - **Body:** Tempo, Zähigkeit, Regeneration, Klettern über Zäune
+  - **Senses:** Nachtsicht, Gehör, Geruch über große Entfernung
+  - **Swarm:** Hordengröße, Koordination, Rufe, die weitere Zombies anlocken
+- **Sondertypen**, die durch Mutationen freigeschaltet werden (alle Namen sind Arbeitstitel):
+  - **Runner:** schnell, aber zerbrechlich. Holt Flüchtende ein.
+  - **Brute:** zäh, durchbricht Barrikaden und Autosperren.
+  - **Howler:** schreit und zieht Zombies aus großer Entfernung an. Sammelpunkt für Horden.
+  - **Bloater:** platzt und infiziert eine ganze Fläche. Gegen Menschenmengen.
+  - **Lurker:** bewegt sich durch die Kanalisation und taucht hinter Sperren auf.
+
+**C) Sabotage**
+- Horden können **Infrastruktur** angreifen: Umspannwerke (Stromausfall), Wasserwerk, Funkmasten (die Menschen koordinieren sich schlechter), Brücken-Checkpoints.
+
+### 3.5 Die Menschen (Gegenspieler-KI)
+
+**Bevölkerung**
+- Jeder Mensch folgt einem Tagesablauf: wohnen, pendeln, arbeiten, einkaufen.
+- Nach dem Ausbruch reagieren die Menschen auf die Lage: Sie fliehen, verbarrikadieren sich in Gebäuden, bilden Gruppen oder greifen zu Waffen.
+
+**Gebäude als Behälter** (sie sind nicht begehbar)
+- Jedes Gebäude hat eine Anzahl Bewohner, Vorräte und einen **Befestigungsgrad**.
+- Zombies belagern ein Gebäude. Ein Fortschrittsbalken zeigt den Einbruch. Ist der Einbruch geschafft, wird intern abgerechnet, sichtbar sind schreiende Silhouetten in den Fenstern und Licht, das erlischt.
+- Überlebende fliehen auf Dächer: Hubschrauber-Rettung, Feuerleitern.
+
+**Eskalationsstufen der Behörden**
+
+| Stufe | Auslöser | Reaktion |
 |---|---|---|
-| 0 · Alltag | Tag 1 | Verkehr, Fußgänger, offene Läden. Erste Krankenwagen. |
-| 1 · Ausbruch | Tag 1–3 | Erste Infizierte, Polizeisperren, Panik, Staus auf den Ausfallstraßen. |
-| 2 · Zusammenbruch | Tag 3–10 | Strom fällt stadtteilweise aus, Brände, Militär-Evakuierung scheitert. |
-| 3 · Stille | ab Tag 10 | Leere Straßen, Horden, Natur erobert zurück, vereinzelte Gruppen. |
+| 0 · Normal | – | Rettungsdienst behandelt „Kranke“, erste Hinweise |
+| 1 · Police | Erste gemeldete Angriffe | Streifenwagen, Absperrungen, Krankenhaus überlastet |
+| 2 · Quarantine | Ausbreitung über mehrere Blocks | SWAT, Quarantänezonen, Ausgangssperre, Medien |
+| 3 · National Guard | Stadtteil verloren | Checkpoints, gesperrte Brücken, Evakuierungskonvois, Feldlazarett |
+| 4 · Military | Stadt fällt | Panzer, Hubschrauber, Luftschläge, Brandschneisen |
+| 5 · Sterilization | Lage aussichtslos | Countdown für einen finalen Schlag gegen die Region |
 
-Der **Stromausfall** ist ein zentrales Bild: Ganze Viertel werden nacheinander dunkel. Das ist der Moment „wenn die Lampe ausgeht“, das Gegenstück zum Reel.
+**Gegenmaßnahmen, auf die der Spieler reagieren muss**
+- **CDC-Labor:** forscht an einem Heilmittel, der Fortschrittsbalken ist sichtbar. Es kann überrannt werden, dann zieht es um.
+- **Evakuierung** über Flughafen, Hafen und Highways. Wer entkommt, zählt gegen den Spieler.
+- **Bastionen:** Überlebende befestigen Einkaufszentrum, Stadion, Gefängnis und Kaserne.
 
-### 3.4 Offene Fragen zum Spielprinzip
+### 3.6 Tag, Nacht und Wetter als Spielmechanik
 
-- [OFFEN] Indirekte Steuerung wie in einer Kolonie-Simulation oder direkte Steuerung einzelner Figuren?
-- [OFFEN] Gibt es ein Ende (Rettung, Heilmittel) oder ist es ein Endlosspiel?
-- [OFFEN] Ist der Spieler ein Überlebender oder eine übergeordnete Instanz (Kommandant, Bürgermeister, Militär)?
-- [OFFEN] Gibt es einen Sandbox-Modus (Ausbruch frei platzieren, nur zuschauen)?
+- **Nacht:** Zombies sind aktiver und schneller, Menschen sehen weniger und brauchen Licht. Licht verrät Menschen.
+- **Stromausfall:** Fällt ein Viertel aus, wird es dunkel. Die Menschen dort verlieren Kommunikation, Sicht und Mut.
+- **Regen:** dämpft Geräusche und verwischt Gerüche. Gut für unbemerktes Vorrücken.
+- **Nebel:** verringert die Sichtweite beider Seiten. Ideal für Überfälle.
+
+### 3.7 Sieg und Niederlage
+
+| Ergebnis | Bedingung |
+|---|---|
+| **Sieg** | Alle Menschen der Region sind infiziert oder tot |
+| Niederlage | Alle Zombies vernichtet |
+| Niederlage | Heilmittel fertig erforscht |
+| Niederlage | Countdown „Sterilization“ läuft ab |
+| Wertung | Anzahl Entkommener, Spieldauer, Verluste → Punkte und Ränge (Steam-Bestenliste) |
+
+### 3.8 Spielmodi [VORSCHLAG]
+
+- **Outbreak (Standard):** freie Wahl von Patient Zero, eine Region.
+- **Scenarios:** feste Startbedingungen, z. B. „Patient Zero ist ein Pilot“, „Ausbruch während des Hurrikans“, „Die Stadt ist bereits gewarnt“.
+- **Sandbox:** alle Mutationen frei, Regler für die Gegenwehr, frei zum Zuschauen.
+- **Später:** weitere Karten, z. B. eine Küstenstadt oder eine Wüstenstadt, und Karten aus dem Workshop.
 
 ---
 
 ## 4. Perspektive und Kamera
 
-- **Projektion:** orthografisch und dimetrisch im Verhältnis 2:1 („Spiele-Isometrie“).
+- **Projektion:** orthografisch und dimetrisch im Verhältnis 2:1.
   - Blender-Kamera: Rotation X = 60°, Z = 45°, orthografisch.
-  - Kachelraster: 2:1, eine Bodenkachel hat bei maximalem Zoom **256 × 128 px**.
-- **Feste Blickrichtung:** Die Kamera dreht sich nicht. Bei vorgerenderten Sprites würde jede zusätzliche Blickrichtung Speicher und Renderaufwand vervielfachen (4 Richtungen = 4× Assets).
-  - [OFFEN] Später eventuell 2 Richtungen (Nord/Süd). Für den Anfang bleibt es bei einer.
-- **Zoomstufen:** 3 diskrete Stufen mit stufenlosem Übergang.
-  - *Nah* (1:1): Figuren erkennbar, Detailansicht von Hinterhöfen.
-  - *Mittel* (1:2): Häuserblock, Standard beim Spielen.
-  - *Fern* (1:4 und weiter): Stadtteil-Übersicht, für Strategie und Horden-Bewegung.
-- Für jede Zoomstufe gibt es **eigene Mipmap-Stufen und Detailstufen (LOD)** (siehe Abschnitt 8).
-- Gebäude, die Figuren verdecken, werden **ausgeschnitten bzw. durchsichtig** (Kreis-Maske um ausgewählte Einheiten).
+  - Bodenkachel bei maximalem Zoom: **256 × 128 px**.
+- **Feste Blickrichtung**, keine Kameradrehung.
+- **Zoomstufen:** Nah (1:1), Mittel (1:2), Fern (1:4 und weiter), Übersichtskarte (stilisierte Kartenansicht mit Infektionsdichte).
+- **Verdeckung durch Hochhäuser:** Das ist in einer amerikanischen Downtown ein Kernproblem.
+  - Gebäude vor ausgewählten Horden oder dem Cursor werden **ab dem Erdgeschoss ausgeblendet** oder halb durchsichtig.
+  - Bei Fern-Zoom gibt es einen optionalen **„Cutaway“-Modus**, der alle Gebäude auf 2 Stockwerke kürzt.
 
 ---
 
@@ -95,7 +177,7 @@ Der **Stromausfall** ist ein zentrales Bild: Ganze Viertel werden nacheinander d
 
 ### 5.1 Grundstil
 
-**Stilisierter Fotorealismus:** echte Materialien (Ziegel, nasser Asphalt, rostiges Metall, Holz) und filmische Beleuchtung. Die Formen sind leicht vereinfacht und überdeutlich, damit sie aus der Höhe lesbar bleiben. Vorbild sind die Stufen 3–8 des Reels.
+**Stilisierter Fotorealismus:** echte Materialien (Backstein, nasser Asphalt, rostige Feuerleitern, Glasfassaden, Holzschindeln) und filmische Beleuchtung. Die Formen sind leicht vereinfacht und überdeutlich, damit sie aus der Höhe lesbar bleiben.
 
 ### 5.2 Die acht Qualitätsstufen (unser Produktionsstandard)
 
@@ -103,27 +185,28 @@ Jedes Asset durchläuft die Stufen aus dem Reel. Die Stufen 1–4 liegen im Asse
 
 | # | Stufe | Wo | Umsetzung |
 |---|---|---|---|
-| 1 | Modell | Blender | Python-Skripte für prozedurale Modelle mit Fasen. Keine heruntergeladenen Modelle. |
+| 1 | Modell | Blender | Python-Skripte für prozedurale Modelle. Keine heruntergeladenen Modelle. |
 | 2 | Grundfarbe | Blender | Materialbibliothek mit fester Palette |
-| 3 | Textur | Blender | Prozedurale Shader: Schmutz, Risse, Flecken, Moos, Rost |
+| 3 | Textur | Blender | Prozedurale Shader: Schmutz, Risse, Flecken, Rost, Graffiti |
 | 4 | Oberfläche | Blender → Godot | Rauheits- und Nässe-Maske werden mitgerendert |
-| 5 | Licht | **Godot, Echtzeit** | Normal-Maps + 2D-Lichter: Laternen, Fenster, Feuer, Taschenlampen, Tag/Nacht |
+| 5 | Licht | **Godot, Echtzeit** | Normal-Maps + 2D-Lichter: Straßenlaternen, Fenster, Neon, Blaulicht, Feuer, Tag/Nacht |
 | 6 | Nebel | **Godot, Echtzeit** | Tiefen-Map + Höhennebel und Lichtkegel im Nebel |
 | 7 | Regen | **Godot, Echtzeit** | Partikel, Spritzer und Ringe auf der Nässe-Maske |
 | 8 | Nachbearbeitung | **Godot, Echtzeit** | Leuchten (Glow), Farb-LUT, Kontrast, Filmkorn, Vignette |
 
 ### 5.3 Farbe und Licht
 
-- **Tag:** gedämpftes, leicht entsättigtes Mitteleuropa mit grünen Bäumen, roten Ziegeln und grauem Beton.
-- **Nacht:** Komplementärkontrast aus **warmem Natriumdampf-Orange** (Laternen, Fenster) und **kaltem Mondlicht-Blau**.
-- **Gefahr:** Feuer, Blaulicht und Notbeleuchtung sind die einzigen gesättigten Farben im Bild.
-- **Verfall über die Spielzeit:** Die LUT verschiebt sich mit der Phase (Abschnitt 3.3) von warm-lebendig zu kalt-entsättigt.
+- **Tag:** warmes amerikanisches Spätsommerlicht. Roter Backstein, gelbe Taxis, grüne Highway-Schilder, ausgeblichener Asphalt.
+- **Nacht:** **Natriumdampf-Orange** der Straßenlaternen gegen **kaltes Blau** aus Fenstern, Mondlicht und TV-Flimmern, dazu Neonreklame in der Downtown.
+- **Gefahr:** Blaulicht (rot/blau) von Polizei, Flammen, Mündungsfeuer und Leuchtspur sind die gesättigtsten Farben im Bild.
+- **Verfall:** Die LUT verschiebt sich mit der Eskalationsstufe von warm-lebendig zu kalt-entsättigt. Rauchsäulen über der Stadt nehmen zu.
 
 ### 5.4 Wetter und Tageszeit
 
-- Ein vollständiger Tag-Nacht-Zyklus mit Morgen- und Abenddämmerung.
-- Wetter: klar, bewölkt, Nebel, Nieselregen, Starkregen, Gewitter (Blitze als Lichtblitz über das ganze Bild), später eventuell Schnee.
-- **Nässe ist ein Zustand der Welt:** Nach Regen glänzen Straßen, Pfützen spiegeln das Licht und trocknen langsam wieder ab.
+- Ein vollständiger Tag-Nacht-Zyklus, Wetter: klar, bewölkt, Nebel, Regen, Gewitter.
+- Später eventuell Schnee und Hurrikan als Szenario.
+- **Nässe ist ein Zustand der Welt:** Straßen glänzen nach Regen und trocknen langsam.
+- **Brände** breiten sich aus und hinterlassen ausgebrannte Gebäude (Verfallsstufe).
 
 ---
 
@@ -131,111 +214,129 @@ Jedes Asset durchläuft die Stufen aus dem Reel. Die Stufen 1–4 liegen im Asse
 
 ### 6.1 Prinzip
 
-Alle statischen Objekte sind **vorgerenderte 2D-Sprites** aus Blender (Cycles). Damit das Licht im Spiel dynamisch bleibt, rendert Blender zu jedem Sprite mehrere Kanäle:
+Alle statischen Objekte sind **vorgerenderte 2D-Sprites** aus Blender (Cycles). Zu jedem Sprite werden mehrere Kanäle gerendert:
 
 | Kanal | Inhalt | Verwendung in Godot |
 |---|---|---|
 | `albedo` | Grundfarbe mit eingebackener Umgebungsverdeckung (AO), **ohne** direktes Licht | `CanvasTexture.diffuse` |
 | `normal` | Normalen im Kameraraum | `CanvasTexture.normal` → 2D-Lichter |
 | `spec` | Rauheit und Nässe-Maske | `CanvasTexture.specular`, Pfützen-Shader |
-| `depth` | Höhe über dem Boden (16 Bit) | Höhennebel, Verdeckung, Schatten-Fake |
-| `emissive` | Selbstleuchtende Flächen (Fenster, Schilder, Laternenköpfe) | Glow, ein- und ausschaltbar pro Gebäude |
+| `depth` | Höhe über dem Boden (16 Bit) | Höhennebel, Verdeckung, Schatten |
+| `emissive` | Fenster, Neon, Schilder (je Fenster eine ID) | Glow, einzeln schaltbar → Stromausfall |
 
-Kanäle mit geringer Auflösung werden zusammen in eine Textur gepackt (z. B. `spec` + `depth` + `emissive` in RGB), damit weniger Texturen geladen werden müssen.
+Kanäle mit geringer Auflösung werden zusammen in eine Textur gepackt.
 
-### 6.2 Licht
+### 6.2 Hochhäuser modular
 
-- **Globales Licht:** Sonne und Mond als `DirectionalLight2D`, Umgebungsfarbe über `CanvasModulate`. Beides wird über die Tageszeit animiert.
-- **Lokale Lichter:** `PointLight2D` mit Normal-Map-Unterstützung.
-  - Lichter sind ein knappes Gut. Nur Lichter im Sichtbereich werden aktiviert (Licht-Pooling, maximal ca. 64 aktive).
-  - Weit entfernte Lichter werden als **eingebackenes Leuchten** dargestellt (Sprite mit additivem Blending, sehr günstig).
-- **Fenster:** Jedes Gebäude hat eine Emissive-Maske, in der jedes Fenster eine eigene ID trägt. So kann das Spiel einzelne Fenster ein- und ausschalten und Stromausfälle zeigen.
-- **Schatten:** Die weichen Schatten der Sonne sind im Albedo eingebacken (Tageslicht von fester Seite). Lokale Lichter werfen günstige Schatten über `LightOccluder2D`-Polygone, die automatisch aus den Gebäude-Grundrissen erzeugt werden.
-  - [OFFEN] Nach einem Test entscheiden: Schatten eingebacken, nur aus Grundrissen oder per Raymarching über die Tiefen-Map.
+Ein 200-m-Wolkenkratzer wäre als ein einziger Sprite viel zu groß (über 10.000 px hoch). Deshalb wird jedes Hochhaus **aus gestapelten Segmenten** gerendert: Sockel, wiederholbares Regelgeschoss und Dachabschluss. Godot setzt die Segmente zusammen.
 
-### 6.3 Nebel, Regen und Wasser
+Das spart enorm viel Speicher und erlaubt beliebig hohe Gebäude. Das Ausblenden ab dem Erdgeschoss (Abschnitt 4) wird dadurch trivial.
 
-- **Höhennebel:** Shader über das ganze Bild, der aus der `depth`-Map pro Pixel die Weltposition berechnet. Lichtkegel im Nebel sind zusätzliche additive Sprites an Lichtquellen (die Szene ist 2D, echte Volumetrie ist nicht nötig).
-- **Regen:** `GPUParticles2D` nur im sichtbaren Bildausschnitt, die Partikelanzahl hängt von der Zoomstufe ab. Spritzer und Ringe entstehen als Shader-Animation auf der Nässe-Maske. Dafür braucht es keine Partikel pro Tropfen am Boden.
-- **Pfützen und Spiegelungen:** Der Pfützen-Shader liest den Bildschirminhalt (`BackBufferCopy`) **vertikal gespiegelt** aus und verzerrt ihn mit Ringen.
-  - ⚠ Technisches Risiko: Dafür wird früh ein Prototyp gebaut (Meilenstein M1).
+### 6.3 Licht
 
-### 6.4 Nachbearbeitung
+- **Globales Licht:** Sonne und Mond als `DirectionalLight2D`, Umgebungsfarbe über `CanvasModulate`.
+- **Lokale Lichter:** `PointLight2D` mit Normal-Map. Es wird ein Pool von höchstens ca. 64 aktiven Lichtern im Sichtbereich verwendet, alles weiter Entfernte bekommt nur ein eingebackenes Leuchten (additive Sprites).
+- **Fenster und Straßenlaternen** hängen am **Stromnetz-Modell** der Simulation: Fällt ein Umspannwerk aus, gehen alle zugehörigen Lichter aus, mit kurzem Flackern.
+- **Schatten:** Die weichen Sonnenschatten sind im Albedo eingebacken. Lokale Lichter werfen einfache Schatten über automatisch erzeugte `LightOccluder2D`-Polygone.
+  - [OFFEN] Nach Prototyp entscheiden, ob stattdessen Raymarching über die Tiefen-Map verwendet wird.
 
-Das gesamte Bild wird in einer Kette weniger Shader nachbearbeitet:
+### 6.4 Nebel, Regen, Wasser, Rauch
+
+- **Höhennebel:** Shader über das ganze Bild auf Basis der `depth`-Map. Lichtkegel im Nebel sind additive Sprites.
+- **Regen:** `GPUParticles2D` nur im Bildausschnitt. Spritzer und Ringe entstehen als Shader auf der Nässe-Maske.
+- **Pfützen und nasse Straßen:** Der Shader liest den Bildschirminhalt (`BackBufferCopy`) **vertikal gespiegelt** aus und verzerrt ihn.
+  - ⚠ Technisches Risiko: Dafür wird früh ein Prototyp gebaut (M1).
+- **Rauch und Feuer:** Flipbook-Sprites aus Blender-Simulationen (vorgerendert), zusammen mit flackernden Lichtern.
+
+### 6.5 Nachbearbeitung
 
 1. Glow und Bloom über `WorldEnvironment` (2D-Glow)
-2. Farbkorrektur über eine 3D-LUT (je Tageszeit und Phase eine LUT, dazwischen wird überblendet)
-3. Filmkorn, Vignette, leichte chromatische Aberration (kann im Menü abgeschaltet werden)
+2. Farbkorrektur über eine 3D-LUT (je nach Tageszeit und Eskalationsstufe überblendet)
+3. Filmkorn, Vignette, leichte chromatische Aberration (abschaltbar)
 
-### 6.5 Figuren
+### 6.6 Figuren und Fahrzeuge
 
-- Zombies, Überlebende und Tiere werden **ebenfalls in Blender gerendert**: 8 Blickrichtungen mal Animationen, als Sprite-Sheets mit Albedo und Normal-Map.
-- **Varianten statt Einzelmodelle:** Körper, Kleidung und Hautton werden über eine Palette eingefärbt (Palette-Swap im Shader). So entstehen tausende verschiedene Figuren aus wenigen Sheets.
-- Figurengröße bei Zoom 1:1: ca. 48–64 px hoch.
+- Menschen, Zombies, Polizei und Soldaten werden in Blender gerendert, mit **8 Blickrichtungen**, als Sprite-Sheets mit Albedo und Normal-Map.
+- **Varianten:** Kleidung, Hautton und Haare kommen über Palette-Swap im Shader. Dazu Uniformen (Police, SWAT, National Guard, Army), Berufskleidung (Ärzte, Bauarbeiter, Fast-Food-Angestellte) und Zombie-Verfallsstufen.
+- **Fahrzeuge** werden in 8 Richtungen gerendert: Sedan, Pickup, SUV, Taxi, Schulbus, Stadtbus, Police Cruiser, Ambulance, Feuerwehr, Humvee, Panzer, Hubschrauber. Jedes Fahrzeug gibt es auch als Wrack.
+- Figurengröße bei Zoom 1:1: ca. 48–64 px.
 
 ---
 
 ## 7. Die Karte
 
-### 7.1 Setting [VORSCHLAG]
+### 7.1 Setting
 
-Eine **fiktive mitteleuropäische Region**, angelehnt an eine deutsche Mittelstadt mit Umland. Arbeitsname der Stadt: **„Altenbrück“**. Ein Fluss teilt die Stadt, eine Autobahn läuft am Rand vorbei, dazu kommen Hügel, Wälder und Felder.
+Eine **fiktive amerikanische Großstadt** an einem Fluss mit Mündung in einen großen See oder die Küste. Sie liegt im Nordosten bzw. Mittleren Westen der USA: Backstein, Industriegeschichte, vier Jahreszeiten.
+
+- [VORSCHLAG] Arbeitsname: **„Port Halloway“**, umgeben vom fiktiven **Halloway County**.
 
 ### 7.2 Größe
 
 | Wert | Festlegung |
 |---|---|
 | Maßstab | 1 Kachel = 2 × 2 m |
-| Gesamtkarte | **4096 × 4096 Kacheln ≈ 8 × 8 km** |
-| Chunk | 32 × 32 Kacheln (64 × 64 m) → 128 × 128 Chunks |
-| Stadtgebiet | ca. 3 × 3 km im Zentrum |
+| Gesamtkarte | **6144 × 6144 Kacheln ≈ 12 × 12 km** |
+| Chunk | 32 × 32 Kacheln (64 × 64 m) → 192 × 192 Chunks |
+| Stadtgebiet | ca. 6 × 6 km, darum herum Vororte und Land |
+| Einwohner (simuliert) | ca. 250.000–500.000 [OFFEN, Leistungstest in M2] |
 
 ### 7.3 Gebiete
 
-**Stadt Altenbrück**
-- **Altstadt:** Fachwerk, Kopfsteinpflaster, Marktplatz mit Brunnen, Kirche, Rathaus, enge Gassen und Hinterhöfe.
-- **Innenstadt:** Gründerzeit-Blöcke mit Läden im Erdgeschoss, Kaufhaus, Bahnhof, Busbahnhof.
-- **Plattenbausiedlung:** Hochhäuser mit Balkonen, Spielplätzen und Parkplätzen. Hier ist die Bevölkerung am dichtesten.
-- **Villenviertel:** Einfamilienhäuser, Gärten, Hecken.
-- **Gewerbe- und Industriegebiet:** Lagerhallen, Tankstelle, Baumarkt, Supermarkt, Kläranlage, Umspannwerk (wichtig für den Strom!).
-- **Wichtige Orte:** Krankenhaus (Ausbruchsort), Polizeiwache, Feuerwache, Kaserne am Stadtrand, Schule, Stadion, Gefängnis.
-- **Fluss:** Brücken als natürliche Engpässe, Hafenbecken, Uferpromenade.
+**Port Halloway (Stadt)**
+- **Downtown:** Wolkenkratzer, Glas und Art déco, Rasterstraßen, Rathaus, Gerichtsgebäude, U-Bahn-Stationen, Parkhäuser.
+- **Old Town / Warehouse District:** Backsteinbauten mit Feuerleitern, Gassen, Bars, umgebaute Lofts. *Das ist die Welt der Reel-Gasse.*
+- **Harbor & Docks:** Container, Kräne, Lagerhallen, Fähranleger, Leuchtturm.
+- **Industrial Belt:** Fabriken, Schienen, Raffinerie, **Umspannwerke**, Wasserwerk, Kläranlage.
+- **Residential:** Brownstones und Reihenhäuser, Wohnblocks und Sozialbauten, Corner Stores, Basketballplätze.
+- **University Campus:** Backsteinhörsäle, Wohnheime, Footballstadion, **Forschungslabor** (Ort für das Heilmittel).
+- **Suburbs:** Einfamilienhäuser mit Garagen, Sackgassen, Pools, Strip Malls, Highschool, Kirchen, Fast-Food.
+- **Wichtige Orte:**
+  - St. Mary’s Hospital
+  - Police HQ und Reviere, Fire Stations
+  - City Jail
+  - Baseballstadion, Shopping Mall
+  - Busbahnhof, Hauptbahnhof
+  - **Airport** (Evakuierungsroute)
+  - National-Guard-Armory
+- **Verkehr:** Interstate mit Kleeblattkreuzen, Hochstraße, Brücken (natürliche Engpässe), U-Bahn.
+  - Die U-Bahn wird als **abstraktes Netz** zwischen den Stationen simuliert. Sie ist ein Schnellweg für Infizierte und für Lurker.
 
-**Umland**
-- 4–6 **Dörfer** mit eigenem Charakter: Straßendorf, Haufendorf mit Kirche, Dorf am See, Bergdorf mit Sägewerk.
-- 10–15 **Bauernhöfe** (Vierseithof, Aussiedlerhof, Milchviehbetrieb, Gärtnerei).
-- **Infrastruktur:** Autobahn mit Raststätte, Bundesstraße, Bahnstrecke, Stromtrassen, Funkmast.
-- **Natur:** Mischwald, Fichtenforst, Felder (je nach Jahreszeit), Weinberg, Steinbruch, Stausee.
-- **Besondere Orte:** Militärsperrzone, Ferienlager, Kloster, Schrottplatz, Wetterstation.
+**Halloway County (Umland)**
+- 4–6 **Kleinstädte** mit Main Street, Diner, Tankstelle, Sheriff’s Office, Kirche und Wasserturm.
+- 10–15 **Farmen:** rote Scheunen, Silos, Maisfelder, Viehweiden.
+- **Weitere Orte:** Trailer Park, Motel am Highway, Truck Stop, Holzfällercamp, Sommercamp am See, Steinbruch, Schrottplatz.
+- **Militärbasis** (Fort …) als Ausgangspunkt der Eskalationsstufen 3–5.
+- **Natur:** Mischwald, Hügel, See, Flussauen, Stromtrassen quer durchs Land.
 
 ### 7.4 Wie die Karte von Hand gestaltet wirkt
 
-Eine Karte dieser Größe allein von Hand zu bauen ist nicht realistisch. Gleichzeitig soll sie nicht generiert wirken. Wir arbeiten deshalb in drei Schichten:
+1. **Grobplan von Hand:** Straßenraster, Highways, Fluss, Viertelgrenzen und wichtige Orte als Plan mit Farbzonen.
+2. **Regelbasiertes Füllen:** Ein Werkzeug füllt die Grundstücke aus einer **kuratierten Gebäudebibliothek**, nach den Regeln des jeweiligen Viertels (Bauweise, Höhe, Alter, Einkommen).
+3. **Feinschliff von Hand:** Jeder Block wird nachbearbeitet. Mindestens ein **Umweltdetail pro Block**: Food Truck, Basketballkorb über der Garage, Hochzeit vor der Kirche, Graffiti, Straßenmusiker.
 
-1. **Grobplan von Hand:** Straßennetz, Flusslauf, Viertelgrenzen und wichtige Orte werden als Vektorplan bzw. Bild mit Farbzonen festgelegt.
-2. **Regelbasiertes Füllen:** Ein Werkzeug füllt die Grundstücke aus einer **handkuratierten Bibliothek** von Gebäuden und Höfen, nach den Regeln des jeweiligen Viertels (Bauweise, Dichte, Alter).
-3. **Feinschliff von Hand:** Jeder Block wird im Editor nachbearbeitet. Ein Biergarten kommt dazu, ein Unfallwagen, ein Kinderfahrrad im Vorgarten. Für **Geschichten aus der Umgebung** ist ein Budget von mindestens 1 Detail pro Block eingeplant.
-
-Die **Geschichte des Ausbruchs** wird in die Karte gelegt. Die Spur vom Krankenhaus über die Notaufnahme und die Polizeisperre bis zum Stau an der Autobahnauffahrt ist sichtbar, wenn man genau hinschaut.
+Zusätzlich wird ein **simulierter Alltag** angelegt: Pendlerströme, Lieferwagen, Schulbusse, Nachtschichten. Das sind genau die Wege, über die sich die Infektion später verbreitet.
 
 ### 7.5 Ebenen der Karte (in Godot)
 
 | Ebene | Inhalt | Technik |
 |---|---|---|
-| Boden | Gras, Asphalt, Pflaster, Erde, Wasser | `TileMapLayer` mit Übergangskacheln (Autotiling) |
-| Bodendetail | Markierungen, Gullys, Laub, Risse, Müll | Decal-Sprites, Mehrfachinstanzen |
-| Objekte | Gebäude, Bäume, Zäune, Autos, Laternen | Y-sortierte Sprites mit Mehrkanal-Texturen |
-| Dächer | Abnehmbare Dächer für Innenansichten | Eigene Ebene, wird bei Auswahl ausgeblendet |
-| Akteure | Menschen, Zombies, Fahrzeuge | Y-sortiert, ab einer Masse als Instanzen (siehe Abschnitt 8) |
-| Wetter/Licht | Regen, Nebel, Lichtkegel | Screen-Space |
+| Boden | Asphalt, Gehweg, Gras, Erde, Wasser, Felder | `TileMapLayer` mit Übergangskacheln (Autotiling) |
+| Bodendetail | Markierungen, Gullys, Laub, Risse, Müll, Blut | Decal-Sprites, Mehrfachinstanzen |
+| Objekte | Gebäude (modular), Bäume, Zäune, Autos, Laternen | Y-sortierte Sprites mit Mehrkanal-Texturen |
+| Akteure | Menschen, Zombies, Fahrzeuge, Hubschrauber | Y-sortiert, in der Masse als Instanzen |
+| Wetter/Licht | Regen, Nebel, Rauch, Lichtkegel | Screen-Space |
+| Übersicht | Infektionsdichte, Stromnetz, Eskalationszonen | Daten-Overlay (umschaltbar) |
 
-### 7.6 Innenräume [OFFEN]
+### 7.6 Gebäude
 
-Variante A: Gebäude sind nur Kulissen, man sieht Symbole darin („3 Überlebende, Nahrung“).
-Variante B: Wichtige Gebäude haben abnehmbare Dächer und begehbare Innenräume.
+Gebäude sind **nicht begehbar**. Sie sind Kulissen und gleichzeitig Behälter für Simulationsdaten (Bewohner, Vorräte, Befestigung).
 
-Empfehlung: **B, aber nur für etwa 10 % der Gebäude** (Schlüsselorte und mögliche Stützpunkte). Alle anderen Gebäude bleiben Kulissen mit Inventar.
+Sichtbare Zustände:
+- Licht an oder aus
+- Barrikaden an Fenstern und Türen
+- Einbruchsschäden, Brand, ausgebrannt
+- Überlebende auf dem Dach
 
 ---
 
@@ -249,34 +350,29 @@ Empfehlung: **B, aber nur für etwa 10 % der Gebäude** (Schlüsselorte und mög
 | GPU | GTX 1050 Ti / Steam Deck | GTX 1660 / RX 5600 |
 | RAM | 8 GB | 16 GB |
 | VRAM-Budget | ≤ 2 GB | ≤ 3 GB |
-| Download | ≤ 6 GB | |
-
-**Das Steam Deck ist der Maßstab.** Läuft das Spiel dort mit 30 fps, läuft es überall.
+| Download | ≤ 8 GB | |
 
 ### 8.2 Grafik-Techniken
 
-- **Chunk-Streaming:** Geladen werden nur die Chunks im Sichtbereich plus ein Rand. Die Texturen gehören zu Atlanten pro Viertel.
-- **Texturkompression:** VRAM-Kompression (BPTC/BC7 für Farbe, BC5 für Normalen), Mipmaps für die Fern-Zoomstufe.
-- **Batching:** Gleiche Objekte (Bäume, Laternen, Autos) laufen über `MultiMeshInstance2D`, also ein Draw-Call für hunderte Instanzen.
-- **Detailstufen (LOD):** Bei Fern-Zoom werden Häuserblöcke als **eine einzige vorgerenderte Kachel** angezeigt statt als Einzelgebäude (Imposter).
-- **Licht-Budget:** maximal 64 dynamische Lichter, alles darüber hinaus als gebackenes Leuchten.
-- **Qualitätsstufen im Menü:** Nachbearbeitung, Regendichte, Lichtanzahl, Auflösungsskalierung (FSR 1 bzw. Skalierung des Bildbereichs).
+- **Chunk-Streaming**, Texturatlanten pro Viertel.
+- **Texturkompression:** BC7 für Farbe, BC5 für Normalen, Mipmaps.
+- **Batching:** `MultiMeshInstance2D` für wiederkehrende Objekte (Bäume, Autos, Laternen, Zombies in der Masse).
+- **Modulare Hochhäuser** (Abschnitt 6.2) und **Imposter** bei Fern-Zoom (ein ganzer Block als eine einzige Kachel).
+- **Licht-Budget:** 64 dynamische Lichter, alles darüber hinaus als gebackenes Leuchten.
+- **Qualitätsstufen im Menü:** Nachbearbeitung, Regendichte, Lichtanzahl, Auflösungsskalierung (FSR 1).
 
 ### 8.3 Simulations-Detailstufen (LOD)
 
-Die Simulation ist das teuerste System und wird in Stufen gerechnet:
-
 | Stufe | Bereich | Berechnung |
 |---|---|---|
-| **Voll** | Sichtbereich | Einzelne Agenten mit Wegfindung (Flow-Fields), Animation und Kampf, ca. 2.000 Agenten |
-| **Vereinfacht** | Nachbar-Chunks | Agenten ohne Animation, grobe Bewegung, Takt 2–5 Hz |
-| **Statistisch** | Rest der Karte | Pro Chunk nur Zahlen (Menschen, Zombies, Infizierte). Ausbreitung als Diffusionsmodell, Takt ca. 1 Hz |
+| **Voll** | Sichtbereich | Einzelne Agenten mit Wegfindung (Flow-Fields), Animation und Kampf, ca. 2.000–5.000 Agenten |
+| **Vereinfacht** | Nachbar-Chunks | Grobe Bewegung, keine Animation, Takt 2–5 Hz |
+| **Statistisch** | Rest der Karte | Pro Chunk nur Zahlen (gesund, infiziert, Zombies, Militär). Ausbreitung als Diffusionsmodell über Straßen- und Verkehrsnetz, Takt ca. 1 Hz |
 
-Wechselt ein Chunk die Stufe, werden die Agenten aus den Statistikwerten erzeugt bzw. wieder darin aufgelöst. Das Spiel kann so **hunderttausende Zombies** auf der Karte führen.
-
-- **Flow-Fields** statt Einzel-Wegfindung: ein Feld pro Ziel (Lärmquelle, Spieler-Basis), von allen Zombies gemeinsam genutzt.
-- **Reizfelder:** Lärm, Licht und Geruch liegen als niedrig aufgelöste Raster vor. Zombies folgen ihrem Gefälle.
-- Die Simulation läuft in einem **eigenen Thread**. Die rechenintensiven Teile kommen in **C# oder GDExtension (C++)**, alles andere in GDScript.
+- **Flow-Fields** für Horden-Befehle, die alle Mitglieder einer Horde gemeinsam nutzen.
+- **Reizfelder** für Lärm, Licht und Geruch als grobe Raster.
+- **Tagesabläufe** der Menschen laufen in der Statistik-Stufe nur als Pendlerströme zwischen Chunks, nicht pro Person.
+- Die Simulation läuft in einem **eigenen Thread**. Die rechenintensiven Teile kommen in C++ (GDExtension) oder C#.
 
 ---
 
@@ -284,112 +380,138 @@ Wechselt ein Chunk die Stufe, werden die Agenten aus den Statistikwerten erzeugt
 
 ```
 Blender-Skript (Python)
-   │  erzeugt Modell + Materialien
+   │  erzeugt Modell + Materialien (parametrisch)
    ▼
 Render (Cycles, orthografische Iso-Kamera)
    │  albedo / normal / spec / depth / emissive
    ▼
 Nachbearbeitung (Python)
-   │  zuschneiden, Ankerpunkt (Fußpunkt), Kanäle packen, Atlas
+   │  zuschneiden, Ankerpunkt, Kanäle packen, Atlas, Metadaten
    ▼
 Godot-Import
-      .tres-Ressource mit CanvasTexture + Metadaten (Grundriss, Verdeckungspolygon, Lichtpunkte)
+      .tres-Ressource mit CanvasTexture + Metadaten (Grundriss, Verdeckung, Lichtpunkte, Fenster-IDs)
 ```
 
-- **Alles ist Code:** Jedes Asset entsteht aus einem Skript mit Parametern (z. B. Etagen, Fensterachsen, Dachform, Verfallsgrad). Varianten kosten dadurch fast nichts.
-- **Fester Maßstab:** 1 Blender-Einheit = 1 m, Kachelgröße 2 m, Kamera und Lichtsetup aus einer gemeinsamen Szene.
-- **Verfallsstufen:** Jedes Gebäude gibt es intakt / geplündert / verbarrikadiert / abgebrannt. Die Stufe ist ein Skriptparameter.
+- **Alles ist Code:** Jedes Asset entsteht aus einem Skript mit Parametern (Stockwerke, Fensterachsen, Fassadenmaterial, Dachform, Verfallsgrad).
+- **Verfallsstufen:** intakt / verbarrikadiert / aufgebrochen / abgebrannt.
 - **Ordner im Repository:**
-  - `tools/blender/` für die Generator-Skripte
-  - `art/source/` für die Blender-Dateien, falls nötig
+  - `tools/blender/` für die Generatoren
+  - `game/` für das Godot-Projekt
   - `game/assets/` für die exportierten Sprites
 
-### 9.1 Erste Asset-Liste (Vertical Slice)
+### 9.1 Erste Asset-Liste (Vertical Slice: ein Viertel der Old Town)
 
-- 6 Gebäudetypen (Gründerzeit, Plattenbau, Fachwerk, Einfamilienhaus, Laden, Lagerhalle) mit je 3 Varianten
-- Straßenset: Asphalt, Gehweg, Bordstein, Kreuzung, Zebrastreifen, Gully
-- Stadtmöbel: Laterne, Mülltonne, Bank, Ampel, Hydrant, Zaun, Strommast
-- Vegetation: 3 Laubbäume, 2 Nadelbäume, Hecke, Büsche, Gras-Decals
-- Fahrzeuge: Kleinwagen, Kombi, Transporter, Polizei, Krankenwagen (intakt und Wrack)
-- Figuren: 1 Zivilist-Basis, 1 Zombie-Basis mit Animationen für Gehen, Rennen, Angriff, Sterben und Ruhe
+- **Gebäude:** Backstein-Wohnhaus mit Feuerleiter (3 Varianten), Eckladen, Bar, Lagerhalle, Brownstone, ein modulares Hochhaus
+- **Straße:** Asphalt, Gehweg, Bordstein, Kreuzung, Zebrastreifen, Gully, Gasse
+- **Stadtmöbel:** Laterne (Cobra-Head), Hydrant, Müllcontainer, Mülltonne, Zeitungsbox, Ampel, Strommast mit Leitungen, Briefkasten, Parkuhr
+- **Vegetation:** 3 Straßenbäume, Hecke, Gras-Decals
+- **Fahrzeuge:** Sedan, Pickup, Taxi, Police Cruiser, Ambulance (intakt und Wrack)
+- **Figuren:**
+  - Zivilist-Basis mit Animationen für Gehen, Rennen, Panik und Sterben
+  - Zombie-Basis mit Animationen für Schlurfen, Rennen, Angriff und Fressen
+  - Polizist mit Animationen für Gehen, Schießen und Sterben
 
 ---
 
 ## 10. Audio (Kurzfassung)
 
-- Räumlicher Klang für Regen, Wind, entfernte Sirenen, Schüsse, Hunde und Zombie-Stöhnen. Die Lautstärke hängt von der Anzahl der Zombies in der Nähe ab.
-- Musik nur dynamisch: ruhige Ambient-Flächen, Spannung bei nahen Horden.
-- **Lärm ist eine Spielmechanik:** Was der Spieler hört, hören auch die Zombies.
+- Klang der Stadt: Verkehr, Sirenen, Hubschrauber, Hundegebell, Schüsse in der Ferne, Regen, Gewitter.
+- Zombie-Stöhnen, dessen Lautstärke von der Hordengröße abhängt.
+- **Polizeifunk und Nachrichten** als akustische Rückmeldung zur Eskalation (englische Sprachaufnahmen bzw. Texteinblendungen).
+- Dynamische Musik: ruhig während der stillen Ausbreitung, bedrohlich bei Eskalation.
+- **Lärm ist eine Spielmechanik:** Schüsse und Alarmanlagen locken Zombies an.
 
 ---
 
 ## 11. Benutzeroberfläche
 
-- Zurückhaltend und klar lesbar, im Stil von Papier und Notizbuch (Karten, handschriftliche Notizen, Polaroids). Die Bedienelemente sollen nicht wie ein Science-Fiction-Interface wirken.
-- Das HUD umfasst Zeit und Tag, Wetter, Ressourcen, Gruppenstatus und Warnungen.
-- **Hinweise im Spiel** sollen klar und knapp sein (wie im Städtebau-Referenzbild).
+- **Stil [VORSCHLAG]:** wie eine Seuchen-Lagekarte bzw. ein CDC-Dossier. Klinisch, Schreibmaschinenschrift, rote Markierungen, Fallakten für Patient Zero.
+- **HUD:**
+  - Tag und Uhrzeit, Spielgeschwindigkeit
+  - Infizierte / Zombies / Überlebende
+  - Biomass-Punkte
+  - Eskalationsstufe und Fortschritt des Heilmittels
+  - Evakuierte
+- **Nachrichtenticker** („BREAKING: Mayor declares state of emergency“) zeigt die Reaktionen der Menschen an.
+- **Hinweise im Spiel** sind klar und knapp, wie im Städtebau-Referenzbild.
 - Volle Controller-Bedienung (Steam Deck).
 
 ---
 
-## 12. Steam-Integration
+## 12. Sprache und Lokalisierung
 
-- **GodotSteam** (GDExtension) für Achievements, Statistiken, Cloud-Speicherstände und Rich Presence.
-- **Steam Deck verifiziert** als Ziel: Controller-Bedienung, lesbare Schrift in 800p, Leistungsprofil „Deck“.
-- **Später:** Steam Workshop für eigene Karten und Szenarien. Dafür muss das Kartenformat von Anfang an offen und versioniert sein.
-- Early Access ist möglich, sobald die Simulation und eine Stadt mit Umland spielbar sind.
+- **Spielsprache ist zunächst Englisch.** Alle Texte im Spiel, Namen und Orte sind amerikanisch-englisch.
+- **Von Anfang an vorbereitet:**
+  - Es gibt **keinen fest im Code stehenden Text**. Alle Texte laufen über Schlüssel (`tr("UI_START_GAME")`) mit Godot `TranslationServer`.
+  - Übersetzungen liegen als CSV- oder PO-Dateien in `game/localization/`.
+  - Schriften mit großem Zeichenumfang (Latin Extended, Kyrillisch). Für CJK eine eigene Schrift als Fallback.
+  - Die UI-Layouts vertragen **+40 % Textlänge** (Deutsch und Französisch sind länger als Englisch).
+  - Zahlen, Datum und Uhrzeit werden je nach Gebietsschema formatiert.
+  - Sprachaufnahmen (Funk, Nachrichten) sind optional bzw. untertitelt.
+- **Spätere Sprachen [VORSCHLAG]:** Deutsch, Französisch, Spanisch, Portugiesisch (BR), Russisch, Polnisch, vereinfachtes Chinesisch, Japanisch.
+- Die Planungsdokumente (wie dieses) bleiben auf Deutsch.
+
+---
+
+## 13. Steam-Integration
+
+- **GodotSteam** für Achievements (z. B. „Patient Zero was a pilot“, „Lights Out“), Statistiken, Bestenlisten, Cloud-Speicherstände und Rich Presence.
+- **Steam Deck verifiziert** als Ziel.
+- **Später:** Steam Workshop für Karten und Szenarien, daher ein offenes, versioniertes Kartenformat.
+- Early Access, sobald eine vollständige Stadt mit Umland spielbar ist.
 - [OFFEN] Studio- bzw. Entwicklername, Steamworks-Konto, App-ID.
 
 ---
 
-## 13. Technische Architektur (Überblick)
+## 14. Technische Architektur (Überblick)
 
 | Modul | Sprache | Aufgabe |
 |---|---|---|
-| `world/` | GDScript | Chunks laden, Karte und Ebenen |
-| `render/` | Shader (GLSL-ähnlich) | Licht, Nebel, Regen, Pfützen, Nachbearbeitung |
-| `sim/` | C# oder GDExtension (C++) | Agenten, Flow-Fields, Reizfelder, Statistik-Ebene |
-| `game/` | GDScript | Spiellogik, Aufträge, Ressourcen, Fraktionen |
-| `ui/` | GDScript | HUD, Menüs |
+| `world/` | GDScript | Chunks laden, Karte und Ebenen, Gebäude-Zustände |
+| `render/` | Shader | Licht, Nebel, Regen, Pfützen, Rauch, Nachbearbeitung |
+| `sim/` | C++ (GDExtension) oder C# | Agenten, Horden, Flow-Fields, Reizfelder, Statistik-Ebene, Stromnetz |
+| `ai/` | GDScript, später nativ | Behörden-KI, Eskalation, Evakuierung, Heilmittel |
+| `game/` | GDScript | Patient Zero, Mutationen, Befehle, Sieg und Niederlage |
+| `ui/` | GDScript | HUD, Menüs, Ticker, Lokalisierung |
 | `platform/` | GDScript + GodotSteam | Steam, Spielstände, Einstellungen |
 | `tools/` | Python | Blender-Pipeline, Karten-Werkzeuge |
 
-[OFFEN] C# oder C++ für die Simulation. Empfehlung: C++ über GDExtension, weil es am schnellsten ist und keine .NET-Laufzeit braucht. Fürs Prototyping reicht zunächst GDScript.
-
 ---
 
-## 14. Meilensteine
+## 15. Meilensteine
 
 | | Meilenstein | Inhalt | Ziel |
 |---|---|---|---|
-| **M0** | Pipeline | Blender-Generator für 1 Gebäude + Laterne, alle Kanäle, Import in Godot | Bildqualität nachgewiesen |
-| **M1** | Lichtprototyp | 1 Straßenblock: Tag/Nacht, Laternen, Regen, Nebel, Pfützen, Nachbearbeitung | „Der Lampen-Moment“ funktioniert |
-| **M2** | Simulationsprototyp | 10.000 Zombies, 3 Simulationsstufen, Flow-Fields, Lärm | Stabile Bildrate auf dem Steam Deck |
-| **M3** | Vertical Slice | Ein Stadtviertel + ein Dorf + ein Hof, Kernspielschleife spielbar | Intern spielbar, Material für Trailer |
-| **M4** | Kartenwerkzeuge | Grobplan → Füllen → Feinschliff, ganze Region | Komplette Karte |
-| **M5** | Early Access | Inhalte, Balancing, Steam-Integration, Optimierung | Steam-Release |
+| **M0** | Pipeline | Blender-Generator für 1 Backsteinhaus mit Feuerleiter + Laterne, alle Kanäle, Import in Godot | Bildqualität nachgewiesen |
+| **M1** | Lichtprototyp | 1 Block der Old Town: Tag/Nacht, Laternen, Regen, Nebel, Pfützen, Nachbearbeitung, Stromausfall | „Der Lampen-Moment“ funktioniert |
+| **M2** | Simulationsprototyp | 50.000 Menschen und Zombies, 3 Simulationsstufen, Ausbreitung, Horden-Befehle | Stabile Bildrate auf dem Steam Deck |
+| **M3** | Vertical Slice | Old Town + Downtown-Rand + eine Kleinstadt, Patient Zero bis Eskalationsstufe 3 spielbar | Intern spielbar, Trailer-Material |
+| **M4** | Kartenwerkzeuge + Region | Ganze Stadt und County, Eskalationsstufen 4–5, Heilmittel, Evakuierung | Komplette Kampagne |
+| **M5** | Early Access | Inhalte, Balancing, Steam-Integration, Optimierung | Steam-Release (Englisch) |
+| M6 | Lokalisierung | Weitere Sprachen | Nach Early Access |
 
 ---
 
-## 15. Risiken
+## 16. Risiken
 
 | Risiko | Gegenmaßnahme |
 |---|---|
 | Pfützen-Spiegelung und Nebel wirken in 2D falsch | Früher Prototyp in M1, notfalls Spiegelungen einbacken |
-| Die Menge der Assets für 8×8 km sprengt den Rahmen | Generatoren mit Parametern, Bibliothek statt Einzelstücke, Gebiete nach Priorität |
-| Speicherbedarf vieler Mehrkanal-Sprites | Kanäle packen, Kompression, Imposter-LOD, Streaming |
-| Generierte Karte wirkt eintönig | Feinschliff von Hand im Plan fest eingeplant, Budget für Umweltgeschichten |
-| Simulation kostet zu viel Rechenzeit | Drei LOD-Stufen, eigener Thread, native Erweiterung |
+| Hochhäuser verdecken die Sicht | Ausblenden, Cutaway-Modus, modulare Segmente |
+| Die Menge der Assets für 12×12 km | Parametrische Generatoren, Gebäudebibliothek, Priorität auf Stadt und Kleinstädte |
+| Simulation von Hunderttausenden Menschen | Drei LOD-Stufen, Statistik-Ebene, eigener Thread, native Erweiterung |
+| Spieler verliert bei großen Horden den Überblick | Horden-Gruppierung, Übersichtskarte, Benachrichtigungen |
+| Balancing zwischen Seuche und Gegenwehr | Früh testbar machen (Sandbox mit Reglern) |
 
 ---
 
-## 16. Offene Entscheidungen (Sammelliste)
+## 17. Offene Entscheidungen (Sammelliste)
 
-1. Spielprinzip: indirekte Steuerung wie in einer Kolonie-Simulation oder direkte Steuerung? (Abschnitt 3)
-2. Spielerrolle und Spielziel bzw. Ende (Abschnitt 3.4)
-3. Setting „Altenbrück“, fiktive deutsche Region – bestätigen? (Abschnitt 7.1)
-4. Innenräume: Variante A oder B? (Abschnitt 7.6)
-5. Eine oder zwei Kamerarichtungen (Abschnitt 4)
-6. Schattentechnik (Abschnitt 6.2)
-7. C# oder C++ für die Simulation (Abschnitt 13)
-8. Studio- bzw. Entwicklername und Steamworks (Abschnitt 12)
+1. Arbeitsname der Stadt „Port Halloway“ – bestätigen? (Abschnitt 7.1)
+2. Startbonus je nach Typ von Patient Zero? (Abschnitt 3.3)
+3. Wie viel direkte Steuerung? Reichen Befehle an Horden, oder sollen auch einzelne Zombies steuerbar sein? (Abschnitt 3.4)
+4. Simulierte Einwohnerzahl (nach Leistungstest in M2)
+5. UI-Stil „CDC-Dossier“ – bestätigen? (Abschnitt 11)
+6. Schattentechnik (Abschnitt 6.3)
+7. C++ oder C# für die Simulation (Abschnitt 14)
+8. Studio- bzw. Entwicklername und Steamworks (Abschnitt 13)
