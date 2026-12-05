@@ -1,13 +1,20 @@
 # Apocalypse – Game Design Document
 
 > Arbeitstitel: **Apocalypse**
-> Status: Entwurf v0.2 · Stand: 05.12.2026
+> Status: Entwurf v0.3 · Stand: 05.12.2026
 > Engine: Godot 4 · Plattform: PC (Windows, Steam), Steam Deck als Zielgerät
 > Spielsprache: **Englisch** (weitere Sprachen später, siehe Abschnitt 12)
 >
 > Punkte mit **[OFFEN]** sind noch nicht entschieden. Punkte mit **[VORSCHLAG]** sind Annahmen, die bestätigt oder geändert werden müssen.
 
-### Änderungen gegenüber v0.1
+### Änderungen in v0.3
+
+- Stadtname **Port Galloway** steht fest.
+- **Kartenlayout** festgelegt: Atlantikküste mit Bucht, großer Hafen, großes Industriegebiet am Hafen, eine Bahnlinie vom Hafen durch das Industriegebiet an der Stadt vorbei aus der Karte, eine Interstate zwischen Industriegebiet und Stadt (Abschnitt 7.3).
+- Neuer Abschnitt **Hero-Shots** mit konkreten Bildzielen für die Grafik (5.5), dazu Wasser, Küste und Industrie-Effekte in der Rendering-Technik (6.5).
+
+### Änderungen in v0.2
+
 
 - Der Spieler steuert **die Zombies**. Sein Ziel ist es, die Menschheit auszurotten.
 - Das Spiel beginnt damit, dass der Spieler **Patient Zero** auswählt.
@@ -208,6 +215,26 @@ Jedes Asset durchläuft die Stufen aus dem Reel. Die Stufen 1–4 liegen im Asse
 - **Nässe ist ein Zustand der Welt:** Straßen glänzen nach Regen und trocknen langsam.
 - **Brände** breiten sich aus und hinterlassen ausgebrannte Gebäude (Verfallsstufe).
 
+### 5.5 Hero-Shots (Bildziele)
+
+Die folgenden Szenen sind der **Qualitätsmaßstab**. Jede soll als Screenshot für die Steam-Seite taugen, ohne nachbearbeitet zu werden. Neue Technik und neue Assets werden daran gemessen, ob sie diese Bilder besser machen.
+
+1. **Regennacht in der Old Town:** eine Backsteingasse mit Feuerleitern, eine einzelne Laterne, Pfützen spiegeln Fenster, Nebel im Lichtkegel. *(Die Referenz aus dem Reel.)*
+2. **Blackout:** Ein Viertel nach dem anderen wird dunkel. Übrig bleiben Mündungsfeuer, Blaulicht und Brände.
+3. **Hafen im Morgennebel:** Containerkräne als Silhouetten, Natriumlicht auf nassem Beton, ein Frachter mit Positionslichtern.
+4. **Industrie bei Nacht:** Die Raffinerie-Fackel spiegelt sich im Hafenbecken, Dampf steigt aus den Kühltürmen, ein Güterzug rollt durch den Rangierbahnhof.
+5. **Bay Bridge im Sonnenuntergang:** Stau aus Fluchtautos auf der Hängebrücke, goldenes Gegenlicht über dem Atlantik.
+6. **Downtown-Neon im Regen:** Reflexionen auf dem Asphalt, Taxis, eine Horde zwischen Glasfassaden.
+7. **Farm in der goldenen Stunde:** rote Scheune, Maisfeld im Wind, Staub über der Schotterstraße. Und am Horizont die Rauchsäulen der Stadt.
+8. **Gewitter über der Küste:** Blitze erleuchten für einen Augenblick die ganze Szene, der Leuchtturm kreist.
+
+**Was eine Szene „schön“ macht (Checkliste):**
+- **Lichtkontrast:** warm gegen kalt, klare Lichtinseln in dunklen Flächen.
+- **Tiefe:** Nebel und Dunst staffeln Vorder-, Mittel- und Hintergrund.
+- **Bewegung:** Es gibt immer etwas, das sich bewegt: Wasser, Rauch, Laub, Fahrzeuge, Menschen, Vögel.
+- **Detail auf zweiten Blick:** Umweltgeschichten, Spuren, Gebrauchsspuren.
+- **Saubere Silhouetten:** Wichtige Dinge (Horden, Menschen, Ziele) sind auch bei Fern-Zoom lesbar.
+
 ---
 
 ## 6. Rendering-Technik („Pre-rendered + Live Light“)
@@ -240,7 +267,7 @@ Das spart enorm viel Speicher und erlaubt beliebig hohe Gebäude. Das Ausblenden
 - **Schatten:** Die weichen Sonnenschatten sind im Albedo eingebacken. Lokale Lichter werfen einfache Schatten über automatisch erzeugte `LightOccluder2D`-Polygone.
   - [OFFEN] Nach Prototyp entscheiden, ob stattdessen Raymarching über die Tiefen-Map verwendet wird.
 
-### 6.4 Nebel, Regen, Wasser, Rauch
+### 6.4 Nebel, Regen, Pfützen, Rauch
 
 - **Höhennebel:** Shader über das ganze Bild auf Basis der `depth`-Map. Lichtkegel im Nebel sind additive Sprites.
 - **Regen:** `GPUParticles2D` nur im Bildausschnitt. Spritzer und Ringe entstehen als Shader auf der Nässe-Maske.
@@ -248,17 +275,27 @@ Das spart enorm viel Speicher und erlaubt beliebig hohe Gebäude. Das Ausblenden
   - ⚠ Technisches Risiko: Dafür wird früh ein Prototyp gebaut (M1).
 - **Rauch und Feuer:** Flipbook-Sprites aus Blender-Simulationen (vorgerendert), zusammen mit flackernden Lichtern.
 
-### 6.5 Nachbearbeitung
+### 6.5 Wasser, Küste und Industrie
+
+Meer, Bucht und Hafen nehmen einen großen Teil des Bildes ein. Das Wasser muss deshalb besonders gut aussehen, darf aber wenig kosten:
+- **Wasser-Shader auf den Wasserkacheln** mit zwei überlagerten, scrollenden Normal-Maps für Wellen. Die Farbe hängt von der Wassertiefe ab: türkis im Flachen, dunkelblau-grün in der Tiefe.
+- **Spiegelungen:** Lichter an Land und auf Schiffen werfen **vertikale Lichtstreifen** auf das Wasser (klassischer Hafen-Look bei Nacht). Dazu kommt eine gespiegelte Abtastung des Bildschirminhalts wie bei den Pfützen.
+- **Küstenlinie:** Gischt und Schaumbänder entstehen aus einer **Distanz-Map zur Küste**, die beim Kartenexport berechnet wird. Die Wellen laufen animiert am Strand auf.
+- **Schiffe:** vorgerendert in 8 Richtungen, mit Kielwasser als Partikelspur. Kleine Boote schaukeln per Shader.
+- **Industrie-Effekte:** Dampf aus Kühltürmen, Rauch aus Schornsteinen, die Raffinerie-Fackel (flackerndes Licht + Glow), Warnleuchten auf Kränen und Schornsteinen (rot blinkend).
+- **Animierte Kulissen:** Containerkräne, Züge und der Verkehr auf der Interstate laufen als Simulation weiter. Die Welt wirkt dadurch auch aus großer Höhe lebendig.
+
+### 6.6 Nachbearbeitung
 
 1. Glow und Bloom über `WorldEnvironment` (2D-Glow)
 2. Farbkorrektur über eine 3D-LUT (je nach Tageszeit und Eskalationsstufe überblendet)
 3. Filmkorn, Vignette, leichte chromatische Aberration (abschaltbar)
 
-### 6.6 Figuren und Fahrzeuge
+### 6.7 Figuren und Fahrzeuge
 
 - Menschen, Zombies, Polizei und Soldaten werden in Blender gerendert, mit **8 Blickrichtungen**, als Sprite-Sheets mit Albedo und Normal-Map.
 - **Varianten:** Kleidung, Hautton und Haare kommen über Palette-Swap im Shader. Dazu Uniformen (Police, SWAT, National Guard, Army), Berufskleidung (Ärzte, Bauarbeiter, Fast-Food-Angestellte) und Zombie-Verfallsstufen.
-- **Fahrzeuge** werden in 8 Richtungen gerendert: Sedan, Pickup, SUV, Taxi, Schulbus, Stadtbus, Police Cruiser, Ambulance, Feuerwehr, Humvee, Panzer, Hubschrauber. Jedes Fahrzeug gibt es auch als Wrack.
+- **Fahrzeuge** werden in 8 Richtungen gerendert: Sedan, Pickup, SUV, Taxi, Schulbus, Stadtbus, Sattelschlepper, Police Cruiser, Ambulance, Feuerwehr, Humvee, Panzer, Hubschrauber, Güterzug, Frachter, Schlepper. Jedes Fahrzeug gibt es auch als Wrack.
 - Figurengröße bei Zoom 1:1: ca. 48–64 px.
 
 ---
@@ -267,9 +304,7 @@ Das spart enorm viel Speicher und erlaubt beliebig hohe Gebäude. Das Ausblenden
 
 ### 7.1 Setting
 
-Eine **fiktive amerikanische Großstadt** an einem Fluss mit Mündung in einen großen See oder die Küste. Sie liegt im Nordosten bzw. Mittleren Westen der USA: Backstein, Industriegeschichte, vier Jahreszeiten.
-
-- [VORSCHLAG] Arbeitsname: **„Port Halloway“**, umgeben vom fiktiven **Halloway County**.
+**Port Galloway**, eine fiktive amerikanische Hafen- und Industriestadt an der **Atlantikküste** im Nordosten der USA. Backstein, Stahl, Werften, Industriegeschichte, vier Jahreszeiten. Umgeben ist sie vom fiktiven **Galloway County**.
 
 ### 7.2 Größe
 
@@ -281,13 +316,64 @@ Eine **fiktive amerikanische Großstadt** an einem Fluss mit Mündung in einen g
 | Stadtgebiet | ca. 6 × 6 km, darum herum Vororte und Land |
 | Einwohner (simuliert) | ca. 250.000–500.000 [OFFEN, Leistungstest in M2] |
 
-### 7.3 Gebiete
+### 7.3 Kartenlayout
 
-**Port Halloway (Stadt)**
+Schematische Draufsicht (Norden oben, nicht maßstabsgetreu):
+
+```
+                              Kartenrand Nord
+ ┌──────────────#═══I═════════════════════════════════════════════┐
+ │ Wald, Hügel  #   I   Suburbs (Nord)      ~ Fluss    Farmen      │
+ │ Fort Mercer  #   I                        ~         Kleinstadt  │
+ │ (Militär)    #   I   Campus    Suburbs     ~                    │
+ │ Airport      #   I                          ~   Suburbs (Ost)   │
+ │              #   I   Residential ┌───────┐  ~      Farmen       │
+ │ INDUSTRIAL   #   I   Old Town    │ DOWN- │ ~   Eastside         │
+ │ Raffinerie  Rail-Yard I          │ TOWN  │~                     │
+ │ Kraftwerk    #   I   Waterfront  └───────┘~        Kleinstadt   │
+ │ Umspannwerk  #   I                       ~~         Strand      │
+ │ HARBOR + Container-Terminal ~~~~~~ Galloway Bay ~~~~~~~~~~~~~~~~ │
+ │ ~~~~~~~~~~~~~~~~~~~~~~~ Bay Bridge (I) ═════════ Halbinsel ═════►│
+ │ ~~~~~~~~~~~~~~~~~~~~~~~~~~ ATLANTIK ~~~~~~~~~~~~~~~ Leuchtturm   │
+ └─────────────────────────────────────────────────────────────────┘
+   I = Interstate    # = Bahnlinie    ~ = Fluss / Küste
+```
+
+**Küste und Bucht**
+- Die Atlantikküste bildet den Süden der Karte. Die **Galloway Bay** schneidet tief ins Land, der Fluss mündet darin.
+- Westufer der Bucht: Hafen und Industrie. Nordufer: Downtown und Waterfront. Ostseite: eine Halbinsel mit Strand, Fischerdorf und Leuchtturm.
+
+**Hafen (groß)**
+- **Container-Terminal** mit Containerkränen, Straddle Carriern und Stapelfeldern.
+- Kais mit Frachtern, Tankern und Schleppern, Trockendock bzw. Werft, Fischereihafen, Fähranleger, Hafenbehörde, Zoll.
+- Getreidesilos und Kühlhäuser, Seemannsbars am Rand.
+- **Gameplay:** Der Hafen ist eine **Evakuierungsroute per Schiff** und später ein Stützpunkt der Navy.
+
+**Industriegebiet (groß, direkt am Hafen)**
+- Raffinerie mit Tanklager und Fackel (Flare), Stahlwerk, Kraftwerk mit Kühltürmen und Schornsteinen.
+- **Umspannwerke** (Strom für die ganze Stadt), Chemiewerk, Schrottplatz, Lagerhallen und Speditionen.
+- Brachen mit verlassenen Fabriken, Wohnwagen der Arbeiter, Truck Stops.
+- **Gameplay:** Hier sitzen die Sabotageziele: Strom, Treibstoff und eine Chemie-Explosion als Großereignis.
+
+**Bahnlinie**
+- Sie beginnt am Container-Terminal und führt durch das Industriegebiet zum großen **Rangierbahnhof (Rail Yard)**.
+- Von dort läuft sie nach Norden, westlich parallel zur Interstate an der Stadt vorbei, und verlässt die Karte am Nordrand.
+- Abzweig zum Hauptbahnhof (Galloway Union Station) am Rand der Downtown.
+- **Gameplay:** Ein Güterzug, der Infizierte mitnimmt, ist ein möglicher „Patient Zero“-Pfad. Später fahren Evakuierungszüge.
+
+**Interstate**
+- Sie kommt vom Nordrand herein und führt als Trennlinie **zwischen Industriegebiet und Stadt** nach Süden.
+- Auf Stelzen und als Hochstraße entlang der Waterfront, mit Kleeblattkreuzen und Auffahrten zur Downtown.
+- Dann überquert sie die Bucht über die **Galloway Bay Bridge** (große Hängebrücke) und verlässt die Karte im Osten.
+- **Gameplay:** Die Hauptroute für Flucht und Konvois. Die Brücke ist der wichtigste Engpass. Das Militär sperrt sie oder sprengt sie (Großereignis).
+
+### 7.4 Gebiete
+
+**Port Galloway (Stadt)**
 - **Downtown:** Wolkenkratzer, Glas und Art déco, Rasterstraßen, Rathaus, Gerichtsgebäude, U-Bahn-Stationen, Parkhäuser.
 - **Old Town / Warehouse District:** Backsteinbauten mit Feuerleitern, Gassen, Bars, umgebaute Lofts. *Das ist die Welt der Reel-Gasse.*
-- **Harbor & Docks:** Container, Kräne, Lagerhallen, Fähranleger, Leuchtturm.
-- **Industrial Belt:** Fabriken, Schienen, Raffinerie, **Umspannwerke**, Wasserwerk, Kläranlage.
+- **Waterfront:** Promenade, Piers, Fischmarkt, Aquarium, Uferpark unter der Hochstraße.
+- **Harbor und Industrial:** siehe Abschnitt 7.3.
 - **Residential:** Brownstones und Reihenhäuser, Wohnblocks und Sozialbauten, Corner Stores, Basketballplätze.
 - **University Campus:** Backsteinhörsäle, Wohnheime, Footballstadion, **Forschungslabor** (Ort für das Heilmittel).
 - **Suburbs:** Einfamilienhäuser mit Garagen, Sackgassen, Pools, Strip Malls, Highschool, Kirchen, Fast-Food.
@@ -299,17 +385,18 @@ Eine **fiktive amerikanische Großstadt** an einem Fluss mit Mündung in einen g
   - Busbahnhof, Hauptbahnhof
   - **Airport** (Evakuierungsroute)
   - National-Guard-Armory
-- **Verkehr:** Interstate mit Kleeblattkreuzen, Hochstraße, Brücken (natürliche Engpässe), U-Bahn.
+- **Verkehr:** Interstate und Bahn (Abschnitt 7.3), Flussbrücken als natürliche Engpässe, U-Bahn.
   - Die U-Bahn wird als **abstraktes Netz** zwischen den Stationen simuliert. Sie ist ein Schnellweg für Infizierte und für Lurker.
 
-**Halloway County (Umland)**
+**Galloway County (Umland)**
 - 4–6 **Kleinstädte** mit Main Street, Diner, Tankstelle, Sheriff’s Office, Kirche und Wasserturm.
 - 10–15 **Farmen:** rote Scheunen, Silos, Maisfelder, Viehweiden.
 - **Weitere Orte:** Trailer Park, Motel am Highway, Truck Stop, Holzfällercamp, Sommercamp am See, Steinbruch, Schrottplatz.
 - **Militärbasis** (Fort …) als Ausgangspunkt der Eskalationsstufen 3–5.
-- **Natur:** Mischwald, Hügel, See, Flussauen, Stromtrassen quer durchs Land.
+- **Küste:** Strand mit Holzstegen, Fischerdorf, Leuchtturm, Ferienhäuser, Salzwiesen.
+- **Natur:** Mischwald, Hügel, Flussauen, Stromtrassen quer durchs Land.
 
-### 7.4 Wie die Karte von Hand gestaltet wirkt
+### 7.5 Wie die Karte von Hand gestaltet wirkt
 
 1. **Grobplan von Hand:** Straßenraster, Highways, Fluss, Viertelgrenzen und wichtige Orte als Plan mit Farbzonen.
 2. **Regelbasiertes Füllen:** Ein Werkzeug füllt die Grundstücke aus einer **kuratierten Gebäudebibliothek**, nach den Regeln des jeweiligen Viertels (Bauweise, Höhe, Alter, Einkommen).
@@ -317,18 +404,19 @@ Eine **fiktive amerikanische Großstadt** an einem Fluss mit Mündung in einen g
 
 Zusätzlich wird ein **simulierter Alltag** angelegt: Pendlerströme, Lieferwagen, Schulbusse, Nachtschichten. Das sind genau die Wege, über die sich die Infektion später verbreitet.
 
-### 7.5 Ebenen der Karte (in Godot)
+### 7.6 Ebenen der Karte (in Godot)
 
 | Ebene | Inhalt | Technik |
 |---|---|---|
-| Boden | Asphalt, Gehweg, Gras, Erde, Wasser, Felder | `TileMapLayer` mit Übergangskacheln (Autotiling) |
+| Boden | Asphalt, Gehweg, Gras, Erde, Sand, Felder, Gleise | `TileMapLayer` mit Übergangskacheln (Autotiling) |
 | Bodendetail | Markierungen, Gullys, Laub, Risse, Müll, Blut | Decal-Sprites, Mehrfachinstanzen |
 | Objekte | Gebäude (modular), Bäume, Zäune, Autos, Laternen | Y-sortierte Sprites mit Mehrkanal-Texturen |
 | Akteure | Menschen, Zombies, Fahrzeuge, Hubschrauber | Y-sortiert, in der Masse als Instanzen |
+| Wasser | Meer, Bucht, Fluss, Hafenbecken | Eigener Wasser-Shader (Abschnitt 6.5) |
 | Wetter/Licht | Regen, Nebel, Rauch, Lichtkegel | Screen-Space |
 | Übersicht | Infektionsdichte, Stromnetz, Eskalationszonen | Daten-Overlay (umschaltbar) |
 
-### 7.6 Gebäude
+### 7.7 Gebäude
 
 Gebäude sind **nicht begehbar**. Sie sind Kulissen und gleichzeitig Behälter für Simulationsdaten (Bewohner, Vorräte, Befestigung).
 
@@ -425,7 +513,11 @@ Godot-Import
 
 ## 11. Benutzeroberfläche
 
-- **Stil [VORSCHLAG]:** wie eine Seuchen-Lagekarte bzw. ein CDC-Dossier. Klinisch, Schreibmaschinenschrift, rote Markierungen, Fallakten für Patient Zero.
+- **Stil [VORSCHLAG]: „CDC-Akte“.** Die CDC (*Centers for Disease Control and Prevention*) ist die US-Seuchenschutzbehörde. Die Oberfläche sieht aus wie deren Ermittlungsunterlagen zum Ausbruch:
+  - Fallakten mit Foto für Patient Zero und Schlüsselpersonen, Stempel wie „CLASSIFIED“ oder „CONFIRMED CASE“
+  - Lagekarte mit roten Markierungen, Stecknadeln und Infektionsgebieten
+  - Schreibmaschinenschrift, Papier, Büroklammern, handschriftliche Notizen
+  - Der Spieler sieht so die Akten der Leute, die ihn jagen. Das unterstreicht die Rolle als Seuche.
 - **HUD:**
   - Tag und Uhrzeit, Spielgeschwindigkeit
   - Infizierte / Zombies / Überlebende
@@ -507,11 +599,10 @@ Godot-Import
 
 ## 17. Offene Entscheidungen (Sammelliste)
 
-1. Arbeitsname der Stadt „Port Halloway“ – bestätigen? (Abschnitt 7.1)
-2. Startbonus je nach Typ von Patient Zero? (Abschnitt 3.3)
-3. Wie viel direkte Steuerung? Reichen Befehle an Horden, oder sollen auch einzelne Zombies steuerbar sein? (Abschnitt 3.4)
-4. Simulierte Einwohnerzahl (nach Leistungstest in M2)
-5. UI-Stil „CDC-Dossier“ – bestätigen? (Abschnitt 11)
-6. Schattentechnik (Abschnitt 6.3)
-7. C++ oder C# für die Simulation (Abschnitt 14)
-8. Studio- bzw. Entwicklername und Steamworks (Abschnitt 13)
+1. Startbonus je nach Typ von Patient Zero? (Abschnitt 3.3)
+2. Wie viel direkte Steuerung? Reichen Befehle an Horden, oder sollen auch einzelne Zombies steuerbar sein? (Abschnitt 3.4)
+3. Simulierte Einwohnerzahl (nach Leistungstest in M2)
+4. UI-Stil „CDC-Akte“ – bestätigen? (Abschnitt 11)
+5. Schattentechnik (Abschnitt 6.3)
+6. C++ oder C# für die Simulation (Abschnitt 14)
+7. Studio- bzw. Entwicklername und Steamworks (Abschnitt 13)
