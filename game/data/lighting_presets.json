@@ -1,0 +1,38 @@
+{
+  "_comment": "Linear RGB. Shared by the Godot DayNight controller and tools/preview/compose.py.",
+  "day": {
+    "sun_color": [1.0, 0.93, 0.82], "sun_intensity": 2.6,
+    "amb_sky": [0.42, 0.52, 0.72], "amb_ground": [0.22, 0.19, 0.16], "amb_intensity": 0.85,
+    "fog_color": [0.62, 0.68, 0.78], "fog_density": 0.06, "fog_height": 18.0,
+    "wetness": 0.0, "lamps_on": 0.0, "window_lit_fraction": 0.0, "emissive_gain": 0.0,
+    "exposure": 1.0
+  },
+  "dusk": {
+    "sun_color": [1.0, 0.5, 0.24], "sun_intensity": 1.5,
+    "amb_sky": [0.32, 0.34, 0.6], "amb_ground": [0.2, 0.13, 0.1], "amb_intensity": 0.55,
+    "fog_color": [0.55, 0.42, 0.4], "fog_density": 0.12, "fog_height": 14.0,
+    "wetness": 0.0, "lamps_on": 1.0, "window_lit_fraction": 0.55, "emissive_gain": 1.0,
+    "exposure": 1.25
+  },
+  "night": {
+    "sun_color": [0.45, 0.56, 0.85], "sun_intensity": 0.22,
+    "amb_sky": [0.1, 0.14, 0.26], "amb_ground": [0.04, 0.04, 0.05], "amb_intensity": 0.35,
+    "fog_color": [0.06, 0.07, 0.1], "fog_density": 0.22, "fog_height": 12.0,
+    "wetness": 0.0, "lamps_on": 1.0, "window_lit_fraction": 0.45, "emissive_gain": 1.5,
+    "exposure": 1.7
+  },
+  "night_rain": {
+    "sun_color": [0.45, 0.56, 0.85], "sun_intensity": 0.12,
+    "amb_sky": [0.09, 0.12, 0.22], "amb_ground": [0.03, 0.03, 0.04], "amb_intensity": 0.35,
+    "fog_color": [0.08, 0.085, 0.11], "fog_density": 0.4, "fog_height": 10.0,
+    "wetness": 1.0, "lamps_on": 1.0, "window_lit_fraction": 0.4, "emissive_gain": 1.5,
+    "exposure": 1.8
+  },
+  "blackout": {
+    "sun_color": [0.45, 0.56, 0.85], "sun_intensity": 0.22,
+    "amb_sky": [0.08, 0.11, 0.22], "amb_ground": [0.03, 0.03, 0.04], "amb_intensity": 0.35,
+    "fog_color": [0.05, 0.06, 0.09], "fog_density": 0.22, "fog_height": 12.0,
+    "wetness": 0.0, "lamps_on": 0.0, "window_lit_fraction": 0.0, "emissive_gain": 1.5,
+    "exposure": 1.7
+  }
+}

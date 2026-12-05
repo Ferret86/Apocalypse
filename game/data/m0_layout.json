@@ -1,0 +1,9 @@
+{
+  "_comment": "M0 test scene. World metres: X east, Y north, Z up. Shared by Godot and tools/preview.",
+  "instances": [
+    {"asset": "ground/street_corner_a", "pos": [0, 0, 0]},
+    {"asset": "buildings/brick_walkup_a", "pos": [0, 0, 0], "window_seed": 1},
+    {"asset": "props/street_lamp_s", "pos": [-2.5, -7.75, 0]},
+    {"asset": "props/street_lamp_e", "pos": [8.75, 1.5, 0]}
+  ]
+}

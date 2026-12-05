@@ -1,0 +1,11 @@
+keys,en
+HUD_LIGHTING,Lighting
+HUD_POWER,Power grid
+HUD_ON,on
+HUD_OFF,off
+PRESET_DAY,Day
+PRESET_DUSK,Dusk
+PRESET_NIGHT,Night
+PRESET_NIGHT_RAIN,Rainy night
+PRESET_BLACKOUT,Blackout
+M0_HINT,"[1-5] lighting   [L] power cut   [Wheel] zoom   [Right mouse / WASD] pan"

@@ -1,0 +1,31 @@
+{
+  "type": "ground",
+  "generator": "street_corner",
+  "params": {
+    "x_min": -10.0,
+    "x_max": 16.0,
+    "y_min": -16.0,
+    "y_max": 8.0,
+    "curb_s": -8.5,
+    "curb_e": 9.5,
+    "seed": 3
+  },
+  "footprint_m": [
+    26.0,
+    24.0
+  ],
+  "lights": [],
+  "name": "street_corner_a",
+  "casts_shadow": false,
+  "size_px": [
+    3204,
+    1639
+  ],
+  "anchor_px": [
+    1666,
+    578
+  ],
+  "windows": 0,
+  "ppm": 90.50966799187808,
+  "height_range_m": 128.0
+}

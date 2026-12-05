@@ -584,6 +584,13 @@ Godot-Import
 
 ---
 
+### Stand M0 (05.12.2026)
+
+- Blender-Pipeline fertig: Backsteinhaus mit Feuerleiter, zwei Straßenlaternen, Straßenecke (alle Kanäle, siehe `tools/README.md`).
+- Godot-Projekt mit Licht-Shader, Lichtverwaltung, Tag/Nacht-Presets und Stromausfall (siehe `game/README.md`). **In Godot selbst noch nicht getestet.**
+- Vorschaubilder derselben Lichtberechnung: `docs/renders/m0_*.jpg`.
+- Offen für M1: Leuchthöfe der Lampen im Nebel, Regenpartikel, Pfützen-Spiegelungen, Schatten von Lampenlicht, Nachbearbeitung (Glow, LUT, Filmkorn).
+
 ## 16. Risiken
 
 | Risiko | Gegenmaßnahme |

@@ -1,0 +1,57 @@
+{
+  "type": "prop",
+  "generator": "street_lamp",
+  "params": {
+    "height": 8.0,
+    "arm": 2.4,
+    "facing": "S",
+    "seed": 1
+  },
+  "footprint_m": [
+    0.6,
+    0.6
+  ],
+  "lights": [
+    {
+      "name": "street_light",
+      "pos": [
+        0.0,
+        -2.6500000953674316,
+        7.920000076293945
+      ],
+      "color": [
+        1.0,
+        0.62,
+        0.3
+      ],
+      "energy": 8.0,
+      "radius": 22.0,
+      "kind": "sodium",
+      "cone": true
+    }
+  ],
+  "power_group": "grid",
+  "name": "street_lamp_s",
+  "casts_shadow": true,
+  "size_px": [
+    237,
+    646
+  ],
+  "anchor_px": [
+    210,
+    632
+  ],
+  "windows": 0,
+  "shadow": {
+    "size_px": [
+      1406,
+      882
+    ],
+    "anchor_px": [
+      286,
+      797
+    ]
+  },
+  "ppm": 90.50966799187808,
+  "height_range_m": 128.0
+}

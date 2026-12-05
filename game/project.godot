@@ -1,0 +1,96 @@
+; Engine configuration file.
+; Godot 4.3+
+
+config_version=5
+
+[application]
+
+config/name="Apocalypse"
+config/description="Isometric zombie apocalypse simulation"
+run/main_scene="res://scenes/m0_showcase.tscn"
+config/features=PackedStringArray("4.3", "Forward Plus")
+
+[autoload]
+
+Iso="*res://scripts/iso/iso.gd"
+IsoEnv="*res://scripts/iso/environment.gd"
+IsoLights="*res://scripts/iso/light_manager.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/vsync/vsync_mode=1
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://localization/strings.en.translation")
+locale/fallback="en"
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+textures/canvas_textures/default_texture_filter=1
+
+[shader_globals]
+
+iso_sun_dir={
+"type": "vec3",
+"value": Vector3(-0.439, -0.628, 0.643)
+}
+iso_sun_color={
+"type": "vec3",
+"value": Vector3(1, 1, 1)
+}
+iso_amb_sky={
+"type": "vec3",
+"value": Vector3(0.3, 0.35, 0.45)
+}
+iso_amb_ground={
+"type": "vec3",
+"value": Vector3(0.1, 0.1, 0.1)
+}
+iso_fog_color={
+"type": "vec3",
+"value": Vector3(0.5, 0.5, 0.55)
+}
+iso_fog_density={
+"type": "float",
+"value": 0.0
+}
+iso_fog_height={
+"type": "float",
+"value": 15.0
+}
+iso_wetness={
+"type": "float",
+"value": 0.0
+}
+iso_lamps_on={
+"type": "float",
+"value": 0.0
+}
+iso_window_lit={
+"type": "float",
+"value": 0.0
+}
+iso_emissive_gain={
+"type": "float",
+"value": 0.0
+}
+iso_exposure={
+"type": "float",
+"value": 1.0
+}
+iso_shadow_strength={
+"type": "float",
+"value": 1.0
+}
+iso_lights={
+"type": "sampler2D",
+"value": ""
+}
+iso_light_count={
+"type": "int",
+"value": 0
+}
