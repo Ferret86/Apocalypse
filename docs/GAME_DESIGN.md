@@ -9,7 +9,7 @@
 
 ### Änderungen in v0.3
 
-- Stadtname **Port Galloway** steht fest.
+- Stadtname **Port Halloway** steht fest.
 - **Kartenlayout** festgelegt: Atlantikküste mit Bucht, großer Hafen, großes Industriegebiet am Hafen, eine Bahnlinie vom Hafen durch das Industriegebiet an der Stadt vorbei aus der Karte, eine Interstate zwischen Industriegebiet und Stadt (Abschnitt 7.3).
 - Neuer Abschnitt **Hero-Shots** mit konkreten Bildzielen für die Grafik (5.5), dazu Wasser, Küste und Industrie-Effekte in der Rendering-Technik (6.5).
 
@@ -304,7 +304,7 @@ Meer, Bucht und Hafen nehmen einen großen Teil des Bildes ein. Das Wasser muss 
 
 ### 7.1 Setting
 
-**Port Galloway**, eine fiktive amerikanische Hafen- und Industriestadt an der **Atlantikküste** im Nordosten der USA. Backstein, Stahl, Werften, Industriegeschichte, vier Jahreszeiten. Umgeben ist sie vom fiktiven **Galloway County**.
+**Port Halloway**, eine fiktive amerikanische Hafen- und Industriestadt an der **Atlantikküste** im Nordosten der USA. Backstein, Stahl, Werften, Industriegeschichte, vier Jahreszeiten. Umgeben ist sie vom fiktiven **Halloway County**.
 
 ### 7.2 Größe
 
@@ -332,7 +332,7 @@ Schematische Draufsicht (Norden oben, nicht maßstabsgetreu):
  │ Raffinerie  Rail-Yard I          │ TOWN  │~                     │
  │ Kraftwerk    #   I   Waterfront  └───────┘~        Kleinstadt   │
  │ Umspannwerk  #   I                       ~~         Strand      │
- │ HARBOR + Container-Terminal ~~~~~~ Galloway Bay ~~~~~~~~~~~~~~~~ │
+ │ HARBOR + Container-Terminal ~~~~~~ Halloway Bay ~~~~~~~~~~~~~~~~ │
  │ ~~~~~~~~~~~~~~~~~~~~~~~ Bay Bridge (I) ═════════ Halbinsel ═════►│
  │ ~~~~~~~~~~~~~~~~~~~~~~~~~~ ATLANTIK ~~~~~~~~~~~~~~~ Leuchtturm   │
  └─────────────────────────────────────────────────────────────────┘
@@ -340,7 +340,7 @@ Schematische Draufsicht (Norden oben, nicht maßstabsgetreu):
 ```
 
 **Küste und Bucht**
-- Die Atlantikküste bildet den Süden der Karte. Die **Galloway Bay** schneidet tief ins Land, der Fluss mündet darin.
+- Die Atlantikküste bildet den Süden der Karte. Die **Halloway Bay** schneidet tief ins Land, der Fluss mündet darin.
 - Westufer der Bucht: Hafen und Industrie. Nordufer: Downtown und Waterfront. Ostseite: eine Halbinsel mit Strand, Fischerdorf und Leuchtturm.
 
 **Hafen (groß)**
@@ -358,18 +358,18 @@ Schematische Draufsicht (Norden oben, nicht maßstabsgetreu):
 **Bahnlinie**
 - Sie beginnt am Container-Terminal und führt durch das Industriegebiet zum großen **Rangierbahnhof (Rail Yard)**.
 - Von dort läuft sie nach Norden, westlich parallel zur Interstate an der Stadt vorbei, und verlässt die Karte am Nordrand.
-- Abzweig zum Hauptbahnhof (Galloway Union Station) am Rand der Downtown.
+- Abzweig zum Hauptbahnhof (Halloway Union Station) am Rand der Downtown.
 - **Gameplay:** Ein Güterzug, der Infizierte mitnimmt, ist ein möglicher „Patient Zero“-Pfad. Später fahren Evakuierungszüge.
 
 **Interstate**
 - Sie kommt vom Nordrand herein und führt als Trennlinie **zwischen Industriegebiet und Stadt** nach Süden.
 - Auf Stelzen und als Hochstraße entlang der Waterfront, mit Kleeblattkreuzen und Auffahrten zur Downtown.
-- Dann überquert sie die Bucht über die **Galloway Bay Bridge** (große Hängebrücke) und verlässt die Karte im Osten.
+- Dann überquert sie die Bucht über die **Halloway Bay Bridge** (große Hängebrücke) und verlässt die Karte im Osten.
 - **Gameplay:** Die Hauptroute für Flucht und Konvois. Die Brücke ist der wichtigste Engpass. Das Militär sperrt sie oder sprengt sie (Großereignis).
 
 ### 7.4 Gebiete
 
-**Port Galloway (Stadt)**
+**Port Halloway (Stadt)**
 - **Downtown:** Wolkenkratzer, Glas und Art déco, Rasterstraßen, Rathaus, Gerichtsgebäude, U-Bahn-Stationen, Parkhäuser.
 - **Old Town / Warehouse District:** Backsteinbauten mit Feuerleitern, Gassen, Bars, umgebaute Lofts. *Das ist die Welt der Reel-Gasse.*
 - **Waterfront:** Promenade, Piers, Fischmarkt, Aquarium, Uferpark unter der Hochstraße.
@@ -388,7 +388,7 @@ Schematische Draufsicht (Norden oben, nicht maßstabsgetreu):
 - **Verkehr:** Interstate und Bahn (Abschnitt 7.3), Flussbrücken als natürliche Engpässe, U-Bahn.
   - Die U-Bahn wird als **abstraktes Netz** zwischen den Stationen simuliert. Sie ist ein Schnellweg für Infizierte und für Lurker.
 
-**Galloway County (Umland)**
+**Halloway County (Umland)**
 - 4–6 **Kleinstädte** mit Main Street, Diner, Tankstelle, Sheriff’s Office, Kirche und Wasserturm.
 - 10–15 **Farmen:** rote Scheunen, Silos, Maisfelder, Viehweiden.
 - **Weitere Orte:** Trailer Park, Motel am Highway, Truck Stop, Holzfällercamp, Sommercamp am See, Steinbruch, Schrottplatz.
