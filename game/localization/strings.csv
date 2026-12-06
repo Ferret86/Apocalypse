@@ -1,11 +1,13 @@
 keys,en
 HUD_LIGHTING,Lighting
 HUD_POWER,Power grid
+HUD_EFFECTS,Effects
 HUD_ON,on
 HUD_OFF,off
 PRESET_DAY,Day
 PRESET_DUSK,Dusk
+PRESET_RAIN_DUSK,Rainy dusk
 PRESET_NIGHT,Night
 PRESET_NIGHT_RAIN,Rainy night
 PRESET_BLACKOUT,Blackout
-M0_HINT,"[1-5] lighting   [L] power cut   [Wheel] zoom   [Right mouse / WASD] pan"
+SHOWCASE_HINT,"[1-6] lighting   [R] rain   [L] power cut   [F] effects   [H] hide   [Wheel] zoom   [Right mouse / WASD] pan"

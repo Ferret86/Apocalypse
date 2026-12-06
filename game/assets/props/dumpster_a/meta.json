@@ -1,0 +1,42 @@
+{
+  "type": "prop",
+  "generator": "dumpster",
+  "params": {
+    "color": [
+      46,
+      84,
+      58
+    ],
+    "bags": 5,
+    "lid_open": 0.0,
+    "seed": 4
+  },
+  "footprint_m": [
+    1.85,
+    1.15
+  ],
+  "lights": [],
+  "name": "dumpster_a",
+  "casts_shadow": true,
+  "size_px": [
+    290,
+    225
+  ],
+  "anchor_px": [
+    135,
+    147
+  ],
+  "windows": 0,
+  "shadow": {
+    "size_px": [
+      399,
+      240
+    ],
+    "anchor_px": [
+      157,
+      151
+    ]
+  },
+  "ppm": 90.50966799187808,
+  "height_range_m": 128.0
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "M1 test block (Old Town). World metres: X east, Y north, Z up.",
+  "camera": [-10, -6, 4],
+  "instances": [
+    {"asset": "ground/street_corner_a", "pos": [0, 0, 0]},
+    {"asset": "buildings/brick_walkup_c", "pos": [-19, 0, 0], "window_seed": 3},
+    {"asset": "buildings/brick_walkup_b", "pos": [-10, 0, 0], "window_seed": 2},
+    {"asset": "buildings/brick_walkup_a", "pos": [0, 0, 0], "window_seed": 1},
+    {"asset": "props/dumpster_a", "pos": [-25.6, -2.6, 0]},
+    {"asset": "props/street_lamp_s", "pos": [-2.5, -7.75, 0]},
+    {"asset": "props/street_lamp_s", "pos": [-16.0, -7.75, 0]},
+    {"asset": "props/street_lamp_s", "pos": [-29.5, -7.75, 0]},
+    {"asset": "props/street_lamp_e", "pos": [8.75, 1.5, 0]}
+  ]
+}

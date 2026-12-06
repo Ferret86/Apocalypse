@@ -55,10 +55,13 @@ tools/blender/
 ## Lighting preview (`tools/preview/compose.py`)
 
 Re-implements the game's lighting shader (`game/shaders/iso_lit.gdshader`) in numpy and
-renders the M0 scene with every lighting preset to `docs/renders/`. It lets you judge
-lighting without starting Godot. When you change the shader, change this file too.
+renders a layout with every lighting preset to `docs/renders/`, including screen-space
+shadows, puddle reflections, halos, rain and the final grade. It lets you judge the look
+without starting Godot. When you change a shader, change this file too.
 
 ```
-.venv-bpy\Scripts\python tools\preview\compose.py
-.venv-bpy\Scripts\python tools\preview\compose.py night night_rain
+.venv-bpy\Scripts\python tools\preview\compose.py                              # M1 block, all presets
+.venv-bpy\Scripts\python tools\preview\compose.py night night_rain --layout m0_layout
+.venv-bpy\Scripts\python tools\preview\compose.py --powercut-gif                # power cut animation
+.venv-bpy\Scripts\python tools\preview\compose.py night_rain --no-effects        # lighting only
 ```

@@ -1,0 +1,72 @@
+{
+  "type": "building",
+  "generator": "brick_building",
+  "params": {
+    "width": 8.0,
+    "depth": 10.0,
+    "floors": 4,
+    "floor_height": 3.2,
+    "bays_south": 3,
+    "bays_east": 3,
+    "brick": "yellow",
+    "trim": "limestone",
+    "frame_color": [
+      70,
+      96,
+      78
+    ],
+    "door_color": [
+      110,
+      36,
+      30
+    ],
+    "fire_escape": true,
+    "water_tank": false,
+    "seed": 7
+  },
+  "footprint_m": [
+    8.0,
+    10.0
+  ],
+  "lights": [
+    {
+      "name": "door_lamp",
+      "pos": [
+        1.0999999999999996,
+        -5.16,
+        3.15
+      ],
+      "color": [
+        1.0,
+        0.72,
+        0.42
+      ],
+      "energy": 1.2,
+      "radius": 6.0
+    }
+  ],
+  "power_group": "grid",
+  "name": "brick_walkup_b",
+  "casts_shadow": true,
+  "size_px": [
+    1232,
+    1662
+  ],
+  "anchor_px": [
+    616,
+    1369
+  ],
+  "windows": 250,
+  "shadow": {
+    "size_px": [
+      2664,
+      1684
+    ],
+    "anchor_px": [
+      619,
+      1372
+    ]
+  },
+  "ppm": 90.50966799187808,
+  "height_range_m": 128.0
+}

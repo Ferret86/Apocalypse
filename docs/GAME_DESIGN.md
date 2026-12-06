@@ -591,6 +591,14 @@ Godot-Import
 - Vorschaubilder derselben Lichtberechnung: `docs/renders/m0_*.jpg`.
 - Offen für M1: Leuchthöfe der Lampen im Nebel, Regenpartikel, Pfützen-Spiegelungen, Schatten von Lampenlicht, Nachbearbeitung (Glow, LUT, Filmkorn).
 
+### Stand M1 (06.12.2026)
+
+- Ein Altstadt-Block: drei Backsteinhäuser (rot, gelb, braun), vier Laternen, Müllcontainer, längere Straße. Zebrastreifen korrigiert (Balken in Fahrtrichtung, je Fahrtrichtung nur eine Haltelinie).
+- Neu in Godot: Höhenpuffer des ganzen Bildschirms, daraus Bildschirm-Schatten (Laternen und Sonne) und Pfützen-Spiegelungen; Lichthöfe und Lichtkegel im Nebel; Regen mit Spritzern und Ringen in Pfützen; Glow, Farbkorrektur, Vignette, Filmkorn.
+- Stromausfall mit Flackern, Fenster gehen nacheinander aus („Lampen-Moment“). Neue Stimmung „Regen-Dämmerung“.
+- Showcase-Tasten: 1–6 Stimmungen, R Regen, L Strom, F Effekte an/aus (Leistungsvergleich), H Hilfe.
+- Vorschaubilder: `docs/renders/m1_block_*.jpg`, Animation `m1_block_powercut.gif`. **In Godot selbst weiterhin ungetestet** – erster Test auf dem PC, Fehlermeldungen bitte an mich.
+
 ## 16. Risiken
 
 | Risiko | Gegenmaßnahme |

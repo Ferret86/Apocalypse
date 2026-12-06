@@ -4,6 +4,20 @@
     "category": "buildings",
     "params": {"floors": 5, "bays_south": 4, "bays_east": 3, "brick": "red", "seed": 1}
   },
+  "brick_walkup_b": {
+    "generator": "brick_building",
+    "category": "buildings",
+    "params": {"width": 8.0, "floors": 4, "bays_south": 3, "bays_east": 3, "brick": "yellow",
+               "frame_color": [70, 96, 78], "door_color": [110, 36, 30], "water_tank": false,
+               "seed": 7}
+  },
+  "brick_walkup_c": {
+    "generator": "brick_building",
+    "category": "buildings",
+    "params": {"width": 10.0, "floors": 6, "bays_south": 3, "bays_east": 3, "brick": "brown",
+               "frame_color": [200, 196, 186], "door_color": [30, 34, 44], "water_tank": true,
+               "seed": 13}
+  },
   "street_lamp_s": {
     "generator": "street_lamp",
     "category": "props",
@@ -14,10 +28,15 @@
     "category": "props",
     "params": {"facing": "E"}
   },
+  "dumpster_a": {
+    "generator": "dumpster",
+    "category": "props",
+    "params": {"seed": 4}
+  },
   "street_corner_a": {
     "generator": "street_corner",
     "category": "ground",
     "casts_shadow": false,
-    "params": {"seed": 3}
+    "params": {"x_min": -34.0, "seed": 3}
   }
 }

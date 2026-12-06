@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Apocalypse"
 config/description="Isometric zombie apocalypse simulation"
-run/main_scene="res://scenes/m0_showcase.tscn"
+run/main_scene="res://scenes/m1_block.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 
 [autoload]
@@ -93,4 +93,56 @@ iso_lights={
 iso_light_count={
 "type": "int",
 "value": 0
+}
+iso_rain={
+"type": "float",
+"value": 0.0
+}
+iso_gbuffer={
+"type": "sampler2D",
+"value": ""
+}
+iso_view={
+"type": "vec4",
+"value": Vector4(1, 1, 0, 0)
+}
+iso_screen_size={
+"type": "vec2",
+"value": Vector2(1920, 1080)
+}
+iso_ss_steps={
+"type": "int",
+"value": 0
+}
+iso_bloom={
+"type": "float",
+"value": 0.3
+}
+iso_bloom_threshold={
+"type": "float",
+"value": 0.7
+}
+iso_saturation={
+"type": "float",
+"value": 1.0
+}
+iso_contrast={
+"type": "float",
+"value": 1.0
+}
+iso_tint={
+"type": "vec3",
+"value": Vector3(1, 1, 1)
+}
+iso_lift={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+iso_grain={
+"type": "float",
+"value": 0.03
+}
+iso_vignette={
+"type": "float",
+"value": 0.3
 }

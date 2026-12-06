@@ -13,6 +13,8 @@ DEFAULTS = {
     "x_min": -10.0, "x_max": 16.0, "y_min": -16.0, "y_max": 8.0,
     "curb_s": -8.5,          # south curb line (y)
     "curb_e": 9.5,           # east curb line (x)
+    "tree_pits": [-11.0, -21.5],
+    "drains": [2.5, -16.0, -29.0],
     "seed": 3,
 }
 
@@ -44,37 +46,34 @@ def build(params):
     box("gutter_s", (xa, cs - 0.35, road_z), (ce, cs, road_z + 0.003), gut)
     box("gutter_e", (ce, cs - 0.35, road_z), (ce + 0.35, yb, road_z + 0.003), gut)
 
-    # markings
+    # markings (US right-hand traffic, continental crosswalks: bars run WITH the traffic)
     mz = road_z + 0.004
     mid_s = (ya + cs) / 2
     mid_e = (ce + xb) / 2
-    stop_x = ce - 0.5
+    cw_s = (ce - 3.2, ce - 0.4)          # crosswalk band across the south road (x range)
+    cw_e = (cs + 0.4, cs + 3.2)          # crosswalk band across the east road (y range)
     for off in (-0.08, 0.08):
-        box("center_s", (xa, mid_s + off - 0.05, road_z), (stop_x - 3.5, mid_s + off + 0.05, mz),
+        box("center_s", (xa, mid_s + off - 0.05, road_z), (cw_s[0] - 1.6, mid_s + off + 0.05, mz),
             yellow)
-        box("center_e", (mid_e + off - 0.05, cs + 3.5, road_z), (mid_e + off + 0.05, yb, mz),
+        box("center_e", (mid_e + off - 0.05, cw_e[1] + 1.6, road_z), (mid_e + off + 0.05, yb, mz),
             yellow)
-    # crosswalk across the south road, west of the intersection (continental stripes)
-    x = stop_x - 3.3
-    while x < stop_x - 0.3:
-        box("zebra", (x, ya + 0.6, road_z), (x + 0.45, cs - 0.3, mz), white)
+    y = cs - 0.6
+    while y - 0.45 > ya + 0.4:
+        box("zebra", (cw_s[0], y - 0.45, road_z), (cw_s[1], y, mz), white)
+        y -= 0.9
+    x = ce + 0.6
+    while x + 0.45 < xb - 0.4:
+        box("zebra", (x, cw_e[0], road_z), (x + 0.45, cw_e[1], mz), white)
         x += 0.9
-    # crosswalk across the east road, north of the intersection
-    y = cs + 0.4
-    while y < cs + 3.2:
-        box("zebra", (ce + 0.3, y, road_z), (xb - 0.4, y + 0.45, mz), white)
-        y += 0.9
-    box("stop_line", (stop_x - 3.9, mid_s + 0.2, road_z), (stop_x - 3.6, cs - 0.3, mz), white)
+    # one stop line per approach lane
+    box("stop_line_s", (cw_s[0] - 1.3, ya + 0.3, road_z), (cw_s[0] - 0.9, mid_s - 0.2, mz), white)
+    box("stop_line_e", (ce + 0.3, cw_e[1] + 0.9, road_z), (mid_e - 0.2, cw_e[1] + 1.3, mz), white)
 
     # storm drain + manhole
     grate = M.iron_grate()
-    gx = 2.5
-    box("drain_frame", (gx - 0.5, cs - 0.45, road_z - 0.02), (gx + 0.5, cs, road_z + 0.006), grate)
-    for i in range(7):
-        xx = gx - 0.42 + i * 0.13
-        box("drain_bar", (xx, cs - 0.42, road_z + 0.006), (xx + 0.05, cs - 0.03, road_z + 0.012),
-            M.painted_metal(color=(40, 36, 34), rust=0.7))
-    mh = cylinder("manhole", (-4.0, mid_s - 1.6, road_z + 0.003), 0.38, 0.012,
+    for gx in p["drains"]:
+        _drain(gx, cs, road_z, grate)
+    cylinder("manhole", (-4.0, mid_s - 1.6, road_z + 0.003), 0.38, 0.012,
                   M.painted_metal(color=(46, 44, 42), rust=0.5), 28)
 
     # fire hydrant
@@ -88,16 +87,17 @@ def build(params):
     cylinder("hyd_nozzle2", (hx + 0.13, hy, 0.42), 0.04, 0.1, red, 12, rotation=(0, 1.5708, 0))
 
     # tree pit with grate on the south sidewalk (tree itself is a separate asset)
-    tx, ty = -5.5, cs + 1.1
-    box("tree_pit", (tx - 0.75, ty - 0.75, -0.02), (tx + 0.75, ty + 0.75, 0.004),
-        M.painted_metal(color=(30, 28, 26), rust=0.6))
-    box("soil", (tx - 0.6, ty - 0.6, -0.02), (tx + 0.6, ty + 0.6, 0.006),
-        M.paint(color=(52, 40, 30), rough=0.95, dirt=0.4))
+    for tx in p["tree_pits"]:
+        ty = cs + 1.1
+        box("tree_pit", (tx - 0.75, ty - 0.75, -0.02), (tx + 0.75, ty + 0.75, 0.004),
+            M.painted_metal(color=(30, 28, 26), rust=0.6))
+        box("soil", (tx - 0.6, ty - 0.6, -0.02), (tx + 0.6, ty + 0.6, 0.006),
+            M.paint(color=(52, 40, 30), rough=0.95, dirt=0.4))
 
     # litter: a few leaves/papers on road and sidewalk
     leaf = M.paint(color=(140, 96, 46), rough=0.8, dirt=0.4)
     paper = M.paint(color=(210, 206, 196), rough=0.8, dirt=0.6)
-    for i in range(70):
+    for i in range(int(3 * (xb - xa))):
         x = rnd.uniform(xa + 0.5, xb - 0.5)
         y = rnd.uniform(ya + 0.5, cs + 3.4)
         z = road_z if y < cs or x > ce else 0.0
@@ -112,3 +112,11 @@ def build(params):
         "footprint_m": [xb - xa, yb - ya],
         "lights": [],
     }
+
+
+def _drain(gx, cs, road_z, grate):
+    box("drain_frame", (gx - 0.5, cs - 0.45, road_z - 0.02), (gx + 0.5, cs, road_z + 0.006), grate)
+    for i in range(7):
+        xx = gx - 0.42 + i * 0.13
+        box("drain_bar", (xx, cs - 0.42, road_z + 0.006), (xx + 0.05, cs - 0.03, road_z + 0.012),
+            M.painted_metal(color=(40, 36, 34), rust=0.7))
