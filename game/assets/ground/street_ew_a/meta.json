@@ -1,0 +1,30 @@
+{
+  "type": "ground",
+  "generator": "street_piece",
+  "params": {
+    "kind": "ew",
+    "seed": 11,
+    "hydrant": false,
+    "tree_pit": false,
+    "manhole": true,
+    "drains": 1
+  },
+  "footprint_m": [
+    15.0,
+    15.0
+  ],
+  "lights": [],
+  "name": "street_ew_a",
+  "casts_shadow": false,
+  "size_px": [
+    1962,
+    1006
+  ],
+  "anchor_px": [
+    981,
+    491
+  ],
+  "windows": 0,
+  "ppm": 90.50966799187808,
+  "height_range_m": 128.0
+}

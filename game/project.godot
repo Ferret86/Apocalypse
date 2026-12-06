@@ -94,6 +94,10 @@ iso_light_count={
 "type": "int",
 "value": 0
 }
+iso_light_tiles={
+"type": "sampler2D",
+"value": ""
+}
 iso_rain={
 "type": "float",
 "value": 0.0

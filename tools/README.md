@@ -52,6 +52,23 @@ tools/blender/
   assets/*.py         one generator per asset family
 ```
 
+## Map tools (`tools/map/`)
+
+`gen_district.py` builds the M2 stress-test district (13 x 16 blocks, about 1 x 1 km)
+from the M1 buildings and the 15 m ground pieces (`assets/street_piece.py`: streets in
+both directions, crossing, yard, gravel, parking). Buildings get a random colour tint
+and window pattern.
+
+```
+python tools/map/gen_district.py                                     # game/data/district_test.json
+python tools/map/gen_district.py --blocks 2 2 --verbose --out game/data/district_small.json
+```
+
+## Godot import settings (`tools/godot/import_settings.py`)
+
+Writes the `.import` file for every asset texture (compressed with mipmaps for colour,
+lossless for height and material). Run after rendering new assets.
+
 ## Lighting preview (`tools/preview/compose.py`)
 
 Re-implements the game's lighting shader (`game/shaders/iso_lit.gdshader`) in numpy and
@@ -64,4 +81,5 @@ without starting Godot. When you change a shader, change this file too.
 .venv-bpy\Scripts\python tools\preview\compose.py night night_rain --layout m0_layout
 .venv-bpy\Scripts\python tools\preview\compose.py --powercut-gif                # power cut animation
 .venv-bpy\Scripts\python tools\preview\compose.py night_rain --no-effects        # lighting only
+.venv-bpy\Scripts\python tools\preview\compose.py day --layout district_small --scale 0.35
 ```

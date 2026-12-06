@@ -28,18 +28,21 @@ global uniform float iso_emissive_gain;
 global uniform float iso_exposure;
 global uniform sampler2D iso_lights : filter_nearest;   // 2 texels per light, see light_manager.gd
 global uniform int iso_light_count;
+// per screen tile of 128 px: up to 8 light indices + 1 (light_manager.gd)
+global uniform sampler2D iso_light_tiles : filter_nearest;
 // screen-space shadows (set up by iso_buffers.gd; steps = 0 disables them)
 global uniform sampler2D iso_gbuffer : filter_nearest;
 global uniform vec4 iso_view;           // canvas -> screen: zoom.xy, origin.xy
 global uniform vec2 iso_screen_size;
 global uniform int iso_ss_steps;
 
-uniform sampler2D normal_tex : filter_linear;
+uniform sampler2D normal_tex : filter_linear_mipmap;
 uniform sampler2D height_tex : filter_nearest;
 uniform sampler2D material_tex : filter_nearest;
-uniform sampler2D emissive_tex : filter_linear;
+uniform sampler2D emissive_tex : filter_linear_mipmap;
 uniform float height_range = 128.0;
 uniform float window_seed = 0.0;
+uniform vec3 tint = vec3(1.0);          // per instance colour variation of saturated surfaces
 uniform float power = 1.0;              // 0..1, power of this asset's grid group
 uniform bool ss_sun_shadows = true;     // ground uses its baked shadow sprites instead
 
@@ -162,6 +165,10 @@ void fragment() {
 	jitter = fract(jitter + float(bq.x & 1) * 0.5) * 0.5 + 0.25;
 
 	vec3 albedo = srgb_to_lin(albedo_s.rgb);
+	// variation: only saturated surfaces (brick, paint) take the tint, grey stone,
+	// glass and metal stay as rendered
+	float sat = max(albedo.r, max(albedo.g, albedo.b)) - min(albedo.r, min(albedo.g, albedo.b));
+	albedo *= mix(vec3(1.0), tint, smoothstep(0.02, 0.12, sat));
 	float rough = mat.r;
 	float wetmask = mat.g;
 	float winid = floor(mat.b * 255.0 + 0.5);
@@ -193,8 +200,16 @@ void fragment() {
 	diffuse += iso_sun_color * nl;
 	specular += iso_sun_color * spec_term(N, iso_sun_dir, V, shin, nl);
 
-	// point lights
-	for (int i = 0; i < iso_light_count; i++) {
+	// point lights: only the (at most 8) lights listed for this screen tile
+	ivec2 tile = ivec2(SCREEN_UV * iso_screen_size / 128.0);
+	vec4 slots0 = texelFetch(iso_light_tiles, ivec2(tile.x * 2, tile.y), 0);
+	vec4 slots1 = texelFetch(iso_light_tiles, ivec2(tile.x * 2 + 1, tile.y), 0);
+	for (int k = 0; k < 8; k++) {
+		float sv = k < 4 ? slots0[k] : slots1[k - 4];
+		int i = int(sv * 255.0 + 0.5) - 1;
+		if (i < 0) {
+			continue;
+		}
 		vec4 a = texelFetch(iso_lights, ivec2(0, i), 0);
 		vec4 b = texelFetch(iso_lights, ivec2(1, i), 0);
 		vec3 d = a.xyz - P;

@@ -75,12 +75,16 @@ func add_proxy(owner_sprite: Sprite2D, textures: Dictionary, height_range: float
 	p.z_as_relative = owner_sprite.z_as_relative
 	p.visibility_layer = PROXY_LAYER
 	p.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	var m := ShaderMaterial.new()
-	m.shader = GBUFFER_SHADER
-	m.set_shader_parameter("normal_tex", textures["normal"])
-	m.set_shader_parameter("height_tex", textures["height"])
-	m.set_shader_parameter("material_tex", textures["material"])
-	m.set_shader_parameter("height_range", height_range)
+	# one material per asset (textures only), so proxies of the same asset can batch
+	var m: ShaderMaterial = textures.get("_proxy_material")
+	if m == null:
+		m = ShaderMaterial.new()
+		m.shader = GBUFFER_SHADER
+		m.set_shader_parameter("normal_tex", textures["normal"])
+		m.set_shader_parameter("height_tex", textures["height"])
+		m.set_shader_parameter("material_tex", textures["material"])
+		m.set_shader_parameter("height_range", height_range)
+		textures["_proxy_material"] = m
 	p.material = m
 	proxies.add_child(p)
 	return p

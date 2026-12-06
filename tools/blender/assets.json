@@ -2,41 +2,171 @@
   "brick_walkup_a": {
     "generator": "brick_building",
     "category": "buildings",
-    "params": {"floors": 5, "bays_south": 4, "bays_east": 3, "brick": "red", "seed": 1}
+    "params": {
+      "floors": 5,
+      "bays_south": 4,
+      "bays_east": 3,
+      "brick": "red",
+      "seed": 1
+    }
   },
   "brick_walkup_b": {
     "generator": "brick_building",
     "category": "buildings",
-    "params": {"width": 8.0, "floors": 4, "bays_south": 3, "bays_east": 3, "brick": "yellow",
-               "frame_color": [70, 96, 78], "door_color": [110, 36, 30], "water_tank": false,
-               "seed": 7}
+    "params": {
+      "width": 8.0,
+      "floors": 4,
+      "bays_south": 3,
+      "bays_east": 3,
+      "brick": "yellow",
+      "frame_color": [
+        70,
+        96,
+        78
+      ],
+      "door_color": [
+        110,
+        36,
+        30
+      ],
+      "water_tank": false,
+      "seed": 7
+    }
   },
   "brick_walkup_c": {
     "generator": "brick_building",
     "category": "buildings",
-    "params": {"width": 10.0, "floors": 6, "bays_south": 3, "bays_east": 3, "brick": "brown",
-               "frame_color": [200, 196, 186], "door_color": [30, 34, 44], "water_tank": true,
-               "seed": 13}
+    "params": {
+      "width": 10.0,
+      "floors": 6,
+      "bays_south": 3,
+      "bays_east": 3,
+      "brick": "brown",
+      "frame_color": [
+        200,
+        196,
+        186
+      ],
+      "door_color": [
+        30,
+        34,
+        44
+      ],
+      "water_tank": true,
+      "seed": 13
+    }
   },
   "street_lamp_s": {
     "generator": "street_lamp",
     "category": "props",
-    "params": {"facing": "S"}
+    "params": {
+      "facing": "S"
+    }
   },
   "street_lamp_e": {
     "generator": "street_lamp",
     "category": "props",
-    "params": {"facing": "E"}
+    "params": {
+      "facing": "E"
+    }
   },
   "dumpster_a": {
     "generator": "dumpster",
     "category": "props",
-    "params": {"seed": 4}
+    "params": {
+      "seed": 4
+    }
   },
   "street_corner_a": {
     "generator": "street_corner",
     "category": "ground",
     "casts_shadow": false,
-    "params": {"x_min": -34.0, "seed": 3}
+    "params": {
+      "x_min": -34.0,
+      "seed": 3
+    }
+  },
+  "street_ew_a": {
+    "generator": "street_piece",
+    "category": "ground",
+    "casts_shadow": false,
+    "params": {
+      "kind": "ew",
+      "seed": 11,
+      "drains": 1
+    }
+  },
+  "street_ew_b": {
+    "generator": "street_piece",
+    "category": "ground",
+    "casts_shadow": false,
+    "params": {
+      "kind": "ew",
+      "seed": 12,
+      "drains": 0,
+      "hydrant": true,
+      "tree_pit": true,
+      "manhole": false
+    }
+  },
+  "street_ns_a": {
+    "generator": "street_piece",
+    "category": "ground",
+    "casts_shadow": false,
+    "params": {
+      "kind": "ns",
+      "seed": 21,
+      "drains": 1
+    }
+  },
+  "street_ns_b": {
+    "generator": "street_piece",
+    "category": "ground",
+    "casts_shadow": false,
+    "params": {
+      "kind": "ns",
+      "seed": 22,
+      "drains": 0,
+      "hydrant": true,
+      "tree_pit": true,
+      "manhole": false
+    }
+  },
+  "crossing_a": {
+    "generator": "street_piece",
+    "category": "ground",
+    "casts_shadow": false,
+    "params": {
+      "kind": "cross",
+      "seed": 31,
+      "hydrant": true
+    }
+  },
+  "lot_yard_a": {
+    "generator": "street_piece",
+    "category": "ground",
+    "casts_shadow": false,
+    "params": {
+      "kind": "yard",
+      "seed": 41
+    }
+  },
+  "lot_gravel_a": {
+    "generator": "street_piece",
+    "category": "ground",
+    "casts_shadow": false,
+    "params": {
+      "kind": "gravel",
+      "seed": 42
+    }
+  },
+  "lot_parking_a": {
+    "generator": "street_piece",
+    "category": "ground",
+    "casts_shadow": false,
+    "params": {
+      "kind": "parking",
+      "seed": 43
+    }
   }
 }

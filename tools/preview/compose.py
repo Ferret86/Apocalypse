@@ -212,6 +212,11 @@ class Scene:
         jitter = np.mod(jitter + (bx & 1) * 0.5, 1.0) * 0.5 + 0.25
 
         albedo = srgb_to_lin(sel(a.albedo)[:, :3])
+        tint = inst.get("tint")
+        if tint is not None:
+            sat = albedo.max(-1) - albedo.min(-1)
+            k = smoothstep(0.02, 0.12, sat)[:, None]
+            albedo = albedo * (1 + (np.asarray(tint, np.float32) - 1) * k)
         mat = sel(a.material)
         rough, wetmask, winid, sunvis = mat[:, 0], mat[:, 1], np.round(mat[:, 2] * 255), mat[:, 3]
 
@@ -251,7 +256,11 @@ class Scene:
         diffuse += sunc * nl[:, None]
         specular += sunc * spec(Ls, nl)[:, None]
 
+        pmin, pmax = P.min(0), P.max(0)
         for L in self.lights:
+            # skip lights that cannot reach this sprite (the game culls per screen tile)
+            if np.any(L["pos"] < pmin - L["radius"]) or np.any(L["pos"] > pmax + L["radius"]):
+                continue
             d = L["pos"] - P
             dist = np.linalg.norm(d, axis=-1)
             Ld = d / np.maximum(dist[:, None], 1e-4)

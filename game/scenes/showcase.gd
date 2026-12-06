@@ -3,7 +3,11 @@ extends Node2D
 ##
 ## Keys: 1-6 lighting presets, R rain on/off, L power cut / restore,
 ##       F effects on/off (performance comparison), H hide help,
-##       mouse wheel zoom, right mouse drag / WASD / arrow keys to pan.
+##       B benchmark flight (large layouts), mouse wheel zoom,
+##       right mouse drag / WASD / arrow keys to pan.
+##
+## Small layouts list their instances directly; large ones ("format": "compact",
+## e.g. the M2 district) are streamed in chunks by WorldStreamer.
 
 @export_file("*.json") var layout_path := "res://data/m1_block.json"
 
@@ -16,7 +20,10 @@ var hud: Label
 var buffers: IsoBuffers
 var post: PostStack
 var sprites: Array[IsoSprite] = []
+var streamer: WorldStreamer
+var benchmark: Benchmark
 var effects_on := true
+var zoom_tier := ""
 var _dragging := false
 
 
@@ -33,13 +40,21 @@ func _ready() -> void:
 
 	var f := FileAccess.open(layout_path, FileAccess.READ)
 	var layout: Dictionary = JSON.parse_string(f.get_as_text())
-	for inst in layout["instances"]:
-		var s := IsoSprite.new()
-		s.asset = inst["asset"]
-		s.world_pos = Vector3(inst["pos"][0], inst["pos"][1], inst["pos"][2])
-		s.window_seed = inst.get("window_seed", 0.0)
-		world.add_child(s)
-		sprites.append(s)
+	if layout.get("format", "") == "compact":
+		streamer = WorldStreamer.new()
+		streamer.name = "WorldStreamer"
+		add_child(streamer)
+		streamer.setup(layout, world)
+	else:
+		for inst in layout["instances"]:
+			var s := IsoSprite.new()
+			s.asset = inst["asset"]
+			s.world_pos = Vector3(inst["pos"][0], inst["pos"][1], inst["pos"][2])
+			s.window_seed = inst.get("window_seed", 0.0)
+			var t: Array = inst.get("tint", [1, 1, 1])
+			s.tint = Color(t[0], t[1], t[2])
+			world.add_child(s)
+			sprites.append(s)
 
 	var halos := FogLights.new()
 	halos.name = "FogLights"
@@ -86,9 +101,14 @@ func _unhandled_input(event: InputEvent) -> void:
 					3.0)
 			KEY_F:
 				effects_on = not effects_on
-				post.set_reflections(effects_on)
 				post.set_grading(effects_on)
-				buffers.set_shadow_steps(10 if effects_on else 0)
+				zoom_tier = ""
+			KEY_B:
+				if benchmark == null and streamer != null:
+					benchmark = Benchmark.new()
+					benchmark.finished.connect(func(_report: String): benchmark = null)
+					add_child(benchmark)
+					benchmark.start(self)
 			KEY_H:
 				hud.visible = not hud.visible
 			_:
@@ -107,6 +127,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	_update_zoom_tier()
+	if benchmark != null:
+		if hud.visible and Engine.get_frames_drawn() % 30 == 0:
+			_update_hud()
+		return
 	var dir := Vector2(
 		Input.get_axis("ui_left", "ui_right") + float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A)),
 		Input.get_axis("ui_up", "ui_down") + float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W)))
@@ -116,13 +141,51 @@ func _process(delta: float) -> void:
 
 
 func _zoom(factor: float) -> void:
-	var z := clampf(camera.zoom.x * factor, 0.15, 2.0)
+	var z := clampf(camera.zoom.x * factor, 0.12, 2.0)
 	camera.zoom = Vector2(z, z)
 
 
+## Graphics detail follows the zoom (GAME_DESIGN 8.4): near = everything,
+## mid = fewer shadow steps, far = no screen-space shadows and reflections.
+func get_zoom_tier(z: float) -> String:
+	if z >= 0.4:
+		return "near"
+	if z >= 0.22:
+		return "mid"
+	return "far"
+
+
+func _update_zoom_tier() -> void:
+	var tier := get_zoom_tier(camera.zoom.x) if effects_on else "off"
+	if tier == zoom_tier:
+		return
+	zoom_tier = tier
+	match tier:
+		"near":
+			buffers.set_shadow_steps(10)
+			post.set_reflections(true)
+		"mid":
+			buffers.set_shadow_steps(5)
+			post.set_reflections(true)
+		_:
+			buffers.set_shadow_steps(0)
+			post.set_reflections(false)
+
+
 func _update_hud() -> void:
-	hud.text = "%s: %s    %s: %s    %s: %s    FPS %d\n%s" % [
+	var text := "%s: %s    %s: %s    %s: %s    FPS %d" % [
 		tr("HUD_LIGHTING"), tr("PRESET_" + IsoEnv.preset_name.to_upper()),
 		tr("HUD_POWER"), tr("HUD_ON") if IsoLights.is_powered("grid") else tr("HUD_OFF"),
 		tr("HUD_EFFECTS"), tr("HUD_ON") if effects_on else tr("HUD_OFF"),
-		Engine.get_frames_per_second(), tr("SHOWCASE_HINT")]
+		Engine.get_frames_per_second()]
+	if streamer != null:
+		text += "\n" + tr("HUD_STATS") % [tr("ZOOM_" + zoom_tier.to_upper()),
+			streamer.stat_instances, streamer.stat_chunks, IsoLights.stat_visible,
+			IsoLights.get_light_count(),
+			Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+			Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0]
+	if benchmark != null:
+		text += "\n" + tr("HUD_BENCHMARK_RUNNING") % benchmark.progress_text()
+	else:
+		text += "\n" + tr("SHOWCASE_HINT")
+	hud.text = text

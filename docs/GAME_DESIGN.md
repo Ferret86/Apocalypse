@@ -659,6 +659,14 @@ Godot-Import
 - Showcase-Tasten: 1–6 Stimmungen, R Regen, L Strom, F Effekte an/aus (Leistungsvergleich), H Hilfe.
 - Vorschaubilder: `docs/renders/m1_block_*.jpg`, Animation `m1_block_powercut.gif`. **In Godot selbst weiterhin ungetestet** – erster Test auf dem PC, Fehlermeldungen bitte an mich.
 
+### Stand M2, Teil 1: Belastungstest vorbereitet (06.12.2026)
+
+- Kachelbare Bodenstücke von 15 × 15 m: Straße in beiden Richtungen, Kreuzung mit Zebrastreifen, Hof, Kiesfläche, Parkplatz. Sie fügen sich ohne sichtbare Nähte zusammen.
+- Testviertel von ca. 1 × 1 km (13 × 16 Blöcke): rund 7.400 Sprites, 2.400 Häuser mit Farbvariation, ca. 3.000 Lichter. Erzeugt von `tools/map/gen_district.py`.
+- Godot: Nachladen in 60-m-Chunks, Kachel-Lichtlisten (höchstens 8 Lichter pro Pixel), drei Zoomstufen, Texturkompression mit Mipmaps, Benchmark-Flug mit Bericht (Taste B in `scenes/m2_district.tscn`).
+- Vorschau: `docs/renders/district_small_*.jpg`. **Die Messung selbst steht aus**: Sie braucht Godot auf dem PC (und möglichst einen Steam Deck). Den Bericht bitte an mich schicken.
+- Noch nicht umgesetzt: Imposter für ganze Blöcke (erst nötig, falls die Fern-Stufe die 30 fps verfehlt).
+
 ## 16. Risiken
 
 | Risiko | Gegenmaßnahme |
