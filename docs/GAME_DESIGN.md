@@ -1,11 +1,17 @@
 # Apocalypse – Game Design Document
 
 > Arbeitstitel: **Apocalypse**
-> Status: Entwurf v0.3 · Stand: 05.12.2026
+> Status: Entwurf v0.4 · Stand: 06.12.2026
 > Engine: Godot 4 · Plattform: PC (Windows, Steam), Steam Deck als Zielgerät
 > Spielsprache: **Englisch** (weitere Sprachen später, siehe Abschnitt 12)
 >
 > Punkte mit **[OFFEN]** sind noch nicht entschieden. Punkte mit **[VORSCHLAG]** sind Annahmen, die bestätigt oder geändert werden müssen.
+
+### Änderungen in v0.4
+
+- Neuer Abschnitt **8.4 Grafikqualität auf 12 × 12 km**: Bausatz-Prinzip, Speicherbudget, Zoomstufen, Licht-Kacheln.
+- **M2** beginnt mit einem grafischen **Belastungstest** (1 × 1 km Stadtviertel).
+- Licht-Budget in 8.2 an die Kachel-Lichtlisten angepasst.
 
 ### Änderungen in v0.3
 
@@ -446,7 +452,7 @@ Sichtbare Zustände:
 - **Texturkompression:** BC7 für Farbe, BC5 für Normalen, Mipmaps.
 - **Batching:** `MultiMeshInstance2D` für wiederkehrende Objekte (Bäume, Autos, Laternen, Zombies in der Masse).
 - **Modulare Hochhäuser** (Abschnitt 6.2) und **Imposter** bei Fern-Zoom (ein ganzer Block als eine einzige Kachel).
-- **Licht-Budget:** 64 dynamische Lichter, alles darüber hinaus als gebackenes Leuchten.
+- **Licht-Budget:** bis zu 256 dynamische Lichter im Bild, pro Pixel höchstens 8 (Kachel-Lichtlisten, siehe 8.4). Weiter entfernte Lichter nur als gebackenes Leuchten und Lichthof.
 - **Qualitätsstufen im Menü:** Nachbearbeitung, Regendichte, Lichtanzahl, Auflösungsskalierung (FSR 1).
 
 ### 8.3 Simulations-Detailstufen (LOD)
@@ -461,6 +467,60 @@ Sichtbare Zustände:
 - **Reizfelder** für Lärm, Licht und Geruch als grobe Raster.
 - **Tagesabläufe** der Menschen laufen in der Statistik-Stufe nur als Pendlerströme zwischen Chunks, nicht pro Person.
 - Die Simulation läuft in einem **eigenen Thread**. Die rechenintensiven Teile kommen in C++ (GDExtension) oder C#.
+
+### 8.4 Grafikqualität auf 12 × 12 km
+
+**Grundsatz:** Alle teuren Effekte (Bildschirm-Schatten, Pfützen-Spiegelungen, Nebel, Regen, Glow) rechnen nur auf dem sichtbaren Bild. Ihre Kosten hängen an der **Bildschirmauflösung, nicht an der Kartengröße**. Die Kartengröße belastet Speicher, Nachladen und Arbeitsaufwand, nicht die Bildrate.
+
+**Was nicht geht:** Die Karte als lauter verschiedene Bilder. Ein 2-m-Feld hat 256 × 128 Pixel, also rund 8.000 Pixel pro m². Bei 144 km² wären das etwa 1,2 Billionen Pixel pro Kanal.
+
+**Bausatz statt Unikate**
+
+- Bibliothek von **ca. 200–400 Bausteinen**: Häuser, Hallen, Höfe, Straßen- und Bodenstücke, Bäume, Kleinkram.
+- **Variation im Shader statt neuer Bilder:** Farbton von Ziegel und Fensterrahmen, Fensterbeleuchtung (bereits vorhanden), Verschmutzung, Graffiti, Schäden, Brandspuren als Decals.
+- **Von Hand gestaltet** wirkt die Karte durch Platzierung, Übergänge und Geschichten (abgestellte Autos, Absperrungen, Müll, Baustellen), siehe 7.5.
+- Gefahr Wiederholung: Jede Gebäudefamilie braucht mehrere Grundrisse und Höhen. Gleiche Bausteine nie direkt nebeneinander (Regel im Karteneditor).
+
+**Speicherbudget (Grafikkarte)**
+
+| Posten | Annahme |
+|---|---|
+| Ungepackt, großes Haus (6 Kanäle) | ca. 80 MB – so nicht ladbar |
+| Gepackt (BC7 Farbe/Material, BC5 Normalen, BC4 Höhe) | ca. 15–20 MB pro großem Haus |
+| Normaler Zoom (Mip-Stufe 1) | ca. 4–5 MB pro großem Haus |
+| Gleichzeitig geladene verschiedene Bausteine | ca. 150–250 |
+| **Arbeitsmenge im Betrieb** | **Ziel ≤ 2 GB** (Minimum), ≤ 3 GB (empfohlen), siehe 8.1 |
+
+- **Nachladen nach Kartenausschnitt** in Chunks (z. B. 256 × 256 m), Bausteine nach Bedarf in der passenden Mip-Stufe.
+- Höhe und Material brauchen keine volle Auflösung: halbe Auflösung reicht meist.
+- Download: Bibliothek gepackt geschätzt 4–6 GB, passt in die 8 GB aus 8.1.
+
+**Zoomstufen der Grafik**
+
+| Stufe | Zoom | Was gerechnet wird |
+|---|---|---|
+| **Nah** | Straßenebene | Alles wie in M1: Bildschirm-Schatten, Spiegelungen, Regen-Ringe, Lichthöfe |
+| **Mittel** | Viertel | Weniger Schattenschritte, Spiegelungen in halber Auflösung, nur hellste Lichter mit Schatten |
+| **Fern** | Stadtteil | Imposter: ganzer Block als ein vorgerendertes Bild (Tag- und Nachtvariante), keine Bildschirm-Schatten, Lichter nur als Punkte/Glow |
+| **Karte** | Ganze Region | Gemalte Übersichtskarte mit Infektionsdaten |
+
+**Viele Lichter: Kachel-Lichtlisten**
+
+- Der Bildschirm wird in Kacheln (z. B. 64 × 64 Pixel) geteilt. Pro Kachel eine Liste der Lichter, die sie erreichen.
+- Jeder Pixel rechnet nur die Lichter seiner Kachel (höchstens 8). Damit sind tausende Laternen auf der Karte möglich.
+- Umbau des Licht-Shaders in M2 (bisher prüft jeder Pixel alle Lichter).
+
+**Renderzeit der Bausteine**
+
+- CPU: ca. 3–5 min pro Haus, 300 Bausteine ≈ 1 Tag. Mit GPU (Cycles auf der Grafikkarte) ein Vielfaches schneller.
+- Neu rendern ist jederzeit möglich, weil alles aus Generatoren entsteht.
+
+**Belastungstest (Beginn von M2)**
+
+- Ein ganzes Viertel von **ca. 1 × 1 km** aus wiederholten und variierten M1-Bausteinen.
+- Mit Zoomstufen, Chunk-Nachladen, Kachel-Lichtlisten und einigen hundert Lichtern.
+- Messen auf dem Entwickler-PC und möglichst auf einem Steam Deck: Bildrate je Zoomstufe, Grafikspeicher, Ladezeit beim schnellen Scrollen.
+- **Bestanden**, wenn auf dem Steam Deck in allen Zoomstufen stabil 30 fps erreicht werden und der Grafikspeicher unter 2 GB bleibt. Dann gilt die Antwort für die ganze Karte.
 
 ---
 
@@ -576,7 +636,7 @@ Godot-Import
 |---|---|---|---|
 | **M0** | Pipeline | Blender-Generator für 1 Backsteinhaus mit Feuerleiter + Laterne, alle Kanäle, Import in Godot | Bildqualität nachgewiesen |
 | **M1** | Lichtprototyp | 1 Block der Old Town: Tag/Nacht, Laternen, Regen, Nebel, Pfützen, Nachbearbeitung, Stromausfall | „Der Lampen-Moment“ funktioniert |
-| **M2** | Simulationsprototyp | 50.000 Menschen und Zombies, 3 Simulationsstufen, Ausbreitung, Horden-Befehle | Stabile Bildrate auf dem Steam Deck |
+| **M2** | Belastungstest + Simulationsprototyp | Zuerst grafischer Belastungstest 1 × 1 km (8.4), dann 50.000 Menschen und Zombies, 3 Simulationsstufen, Ausbreitung, Horden-Befehle | Stabile Bildrate auf dem Steam Deck |
 | **M3** | Vertical Slice | Old Town + Downtown-Rand + eine Kleinstadt, Patient Zero bis Eskalationsstufe 3 spielbar | Intern spielbar, Trailer-Material |
 | **M4** | Kartenwerkzeuge + Region | Ganze Stadt und County, Eskalationsstufen 4–5, Heilmittel, Evakuierung | Komplette Kampagne |
 | **M5** | Early Access | Inhalte, Balancing, Steam-Integration, Optimierung | Steam-Release (Englisch) |
@@ -606,6 +666,8 @@ Godot-Import
 | Pfützen-Spiegelung und Nebel wirken in 2D falsch | Früher Prototyp in M1, notfalls Spiegelungen einbacken |
 | Hochhäuser verdecken die Sicht | Ausblenden, Cutaway-Modus, modulare Segmente |
 | Die Menge der Assets für 12×12 km | Parametrische Generatoren, Gebäudebibliothek, Priorität auf Stadt und Kleinstädte |
+| Grafikspeicher und Nachladen bei 12×12 km | Bausatz, Texturkompression, Chunk-Nachladen, Imposter bei Fern-Zoom, Belastungstest am Anfang von M2 (8.4) |
+| Wiederholungen im Stadtbild | Shader-Variation, Decals, mehrere Grundrisse pro Familie, Abstandsregel im Karteneditor |
 | Simulation von Hunderttausenden Menschen | Drei LOD-Stufen, Statistik-Ebene, eigener Thread, native Erweiterung |
 | Spieler verliert bei großen Horden den Überblick | Horden-Gruppierung, Übersichtskarte, Benachrichtigungen |
 | Balancing zwischen Seuche und Gegenwehr | Früh testbar machen (Sandbox mit Reglern) |
